@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "suprsonic": {
+      "url": "https://suprsonic.ai/mcp",
+      "headers": {
+        "X-API-Key": "YOUR_SUPRSONIC_API_KEY"
+      }
+    }
+  }
+}
