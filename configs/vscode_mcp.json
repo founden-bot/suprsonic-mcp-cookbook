@@ -1,0 +1,11 @@
+{
+  "servers": {
+    "suprsonic": {
+      "type": "http",
+      "url": "https://suprsonic.ai/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:suprsonicApiKey}"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "context_servers": {
+    "suprsonic": {
+      "command": {
+        "path": "npx",
+        "args": [
+          "-y",
+          "suprsonic-mcp"
+        ],
+        "env": {
+          "SUPRSONIC_API_KEY": "omk_your_key_here"
+        }
+      }
+    }
+  }
+}

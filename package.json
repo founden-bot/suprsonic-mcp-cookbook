@@ -1,0 +1,15 @@
+{
+  "name": "suprsonic-mcp-cookbook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "smoke": "node ts/smoke_test.mjs",
+    "hosted": "node ts/client-hosted.mjs",
+    "stdio": "node ts/client-stdio.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "suprsonic-mcp": "^0.3.5"
+  }
+}
