@@ -1,0 +1,54 @@
+{
+  "measured_date_utc": "2026-12-13",
+  "base_url": "https://suprsonic.ai",
+  "results": [
+    {
+      "capability": "fast_scrape",
+      "http_status": 200,
+      "ok": true,
+      "latency_ms": 9699,
+      "suprsonic_price": "$1.00 / 1k",
+      "incumbent_reference": "Firecrawl ($16/1k)"
+    },
+    {
+      "capability": "google_serp",
+      "http_status": 200,
+      "ok": true,
+      "latency_ms": 2065,
+      "suprsonic_price": "$3.00 / 1k",
+      "incumbent_reference": "SerpAPI ($15/1k)"
+    },
+    {
+      "capability": "google_maps",
+      "http_status": 200,
+      "ok": true,
+      "latency_ms": 4528,
+      "suprsonic_price": "$6.00 / 1k",
+      "incumbent_reference": "Outscraper / Google Places ($17-$32/1k)"
+    },
+    {
+      "capability": "site_intel",
+      "http_status": 200,
+      "ok": true,
+      "latency_ms": 31803,
+      "suprsonic_price": "$2.00 / 1k",
+      "incumbent_reference": "BuiltWith ($14.90/1k)"
+    },
+    {
+      "capability": "email_verify",
+      "http_status": 200,
+      "ok": true,
+      "latency_ms": 1110,
+      "suprsonic_price": "$6.00 / 1k",
+      "incumbent_reference": "ZeroBounce ($9.90/1k)"
+    },
+    {
+      "capability": "tts_speech",
+      "http_status": 200,
+      "ok": true,
+      "latency_ms": 2720,
+      "suprsonic_price": "2 cr / req",
+      "incumbent_reference": "ElevenLabs ($15-$30/1k chars)"
+    }
+  ]
+}
