@@ -3,7 +3,7 @@
 Working **Model Context Protocol (MCP)** clients in **TypeScript and Python** plus copy-paste client configs for Claude Desktop, VS Code Copilot, and Zed.
 
 - **Hosted endpoint (zero install):** `https://suprsonic.ai/v1/mcp` (`Authorization: Bearer $SUPRSONIC_API_KEY`)
-- **Local npm package:** `npx -y suprsonic-mcp` (`suprsonic-mcp@0.3.5`)
+- **Local npm package:** `npx -y suprsonic-mcp` (`suprsonic-mcp@0.3.6`)
 - **Official Registry:** `registry.modelcontextprotocol.io` (`ai.suprsonic`)
 
 ## Quickstart
@@ -51,3 +51,5 @@ npx mppx https://suprsonic.ai/api/pay/search -X POST -H "Content-Type: applicati
 ```
 
 Docs & machine discovery: [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call) | [OpenAPI](https://suprsonic.ai/openapi.json) | [.well-known/x402](https://suprsonic.ai/.well-known/x402) | [llms.txt](https://suprsonic.ai/llms.txt)
+
+New media pay-per-call routes live alongside search/scrape: `POST https://suprsonic.ai/api/pay/video-download` ($0.08), `POST https://suprsonic.ai/api/pay/subtitle` ($0.04), and `POST https://suprsonic.ai/api/pay/stt` ($0.03): wait-free via x402 (Base USDC) or Stripe MPP (Tempo USDC.e).
