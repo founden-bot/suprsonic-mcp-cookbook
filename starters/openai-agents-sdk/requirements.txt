@@ -1,0 +1,2 @@
+openai-agents-suprsonic>=0.1.0
+openai-agents>=0.0.15
