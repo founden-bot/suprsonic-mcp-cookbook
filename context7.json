@@ -1,7 +1,7 @@
 {
   "$schema": "https://context7.com/schema/context7.json",
-  "projectTitle": "Suprsonic MCP Server & Unified Agent API (28 Tools)",
-  "description": "Single-key unified API and hosted MCP server (28 tools: Google Search, Maps, Markdown scrape, email verification, company enrichment, TTS voice, transcription, video download & ad breakdown) for AI agents, n8n, Make, Claude, Gemini, and OpenAI.",
+  "projectTitle": "Suprsonic MCP Server & Multi-Framework AI Agent Cookbook (29 Tools)",
+  "description": "Ready-to-run starters and hosted MCP configs for Vercel AI SDK, OpenAI Agents SDK, Google ADK (Gemini), CrewAI, LangChain/LangGraph, PydanticAI, Claude Code, Cursor, and n8n using one SUPRSONIC_API_KEY.",
   "folders": [
     "."
   ],
@@ -12,9 +12,9 @@
     "__pycache__"
   ],
   "rules": [
-    "Use https://suprsonic.ai/v1/mcp for hosted Streamable HTTP MCP (28 tools) or focused servers /v1/mcp/web, /v1/mcp/enrich, /v1/mcp/voice, /v1/mcp/video.",
-    "Always install npm package `suprsonic-mcp` (never `@suprsonic/mcp`, which is an unrelated org).",
-    "For Python Google ADK use `pip install google-adk-suprsonic`; for Python OpenAI Agents SDK use `pip install openai-agents-suprsonic`.",
-    "Every call uses one SUPRSONIC_API_KEY (omk_...); failed calls cost $0; start with 25 free credits or non-expiring $9 Starter Pack (500 credits)."
+    "Hosted Streamable HTTP MCP endpoints: https://suprsonic.ai/v1/mcp (all 29 tools) plus focused servers /v1/mcp/web, /v1/mcp/enrich, /v1/mcp/voice, /v1/mcp/video, and keyless x402 at https://suprsonic.ai/api/pay/mcp.",
+    "Install npm MCP CLI via `npx -y suprsonic-mcp` (never `@suprsonic/mcp`).",
+    "Official framework SDKs: `suprsonic-ai-sdk` (Vercel AI SDK & Mastra), `openai-agents-suprsonic` (PyPI & npm), `google-adk-suprsonic` (PyPI & npm), `langchain-suprsonic` (PyPI & npm), `n8n-nodes-suprsonic` (verified n8n community node), `suprsonic` (Python/TS core SDK).",
+    "Try live capabilities with zero login at https://suprsonic.ai/playground. Start with 25 free credits (no card) at https://suprsonic.ai/get-api-key. Non-expiring packs start at $9 (500 credits); Pro is $29/mo (7-day / 300-credit free trial); Pro Annual Pass is $290/year (24,000 credits). Failed calls cost $0."
   ]
 }
