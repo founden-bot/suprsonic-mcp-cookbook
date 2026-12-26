@@ -79,4 +79,4 @@ Need a single copy-paste production stack? Open [`starters/docker-n8n-suprsonic-
 
 - **25 free credits (Docker tab prefilled):** [suprsonic.ai/get-api-key?starter=video_download&lang=docker](https://suprsonic.ai/get-api-key?starter=video_download&lang=docker&utm_source=cookbook&utm_medium=readme)
 - **One-time Stripe credit packs (never expire):** [$9 Starter (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=cookbook&utm_medium=readme) | [$29 Developer (2,500 cr)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=cookbook&utm_medium=readme) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=cookbook&utm_medium=readme)
-- **Recurring Pro Plan ($29/mo, 7-day free trial):** [Start Pro 7-day trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard)
+- **Recurring Pro Plan ($29/mo, 7-day free trial):** [Start Pro 7-day trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard&screen_hint=signup)
