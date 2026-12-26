@@ -1,5 +1,5 @@
 import { generateText, stepCountIs } from "ai";
-import { webSearch, scrape, companyEnrich } from "suprsonic-ai-sdk";
+import { webSearch, scrape, enrichCompany } from "suprsonic-ai-sdk";
 
 if (!process.env.SUPRSONIC_API_KEY) {
   console.error("Missing SUPRSONIC_API_KEY. Create a key with 25 free credits: https://suprsonic.ai/get-api-key");
@@ -12,7 +12,7 @@ const { text } = await generateText({
   tools: {
     webSearch: webSearch(),
     scrape: scrape(),
-    companyEnrich: companyEnrich(),
+    enrichCompany: enrichCompany(),
   },
   stopWhen: stepCountIs(5),
 });
