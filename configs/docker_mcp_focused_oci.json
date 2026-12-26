@@ -1,0 +1,59 @@
+{
+  "mcpServers": {
+    "suprsonic-all": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "${HOME}/.config/suprsonic:/root/.config/suprsonic",
+        "suprsonicai/mcp-server"
+      ]
+    },
+    "suprsonic-web": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "${HOME}/.config/suprsonic:/root/.config/suprsonic",
+        "suprsonicai/web-mcp-server"
+      ]
+    },
+    "suprsonic-video": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "${HOME}/.config/suprsonic:/root/.config/suprsonic",
+        "suprsonicai/video-mcp-server"
+      ]
+    },
+    "suprsonic-voice": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "${HOME}/.config/suprsonic:/root/.config/suprsonic",
+        "suprsonicai/voice-mcp-server"
+      ]
+    },
+    "suprsonic-enrich": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-v",
+        "${HOME}/.config/suprsonic:/root/.config/suprsonic",
+        "suprsonicai/enrichment-mcp-server"
+      ]
+    }
+  }
+}
