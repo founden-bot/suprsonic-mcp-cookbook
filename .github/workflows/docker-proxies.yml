@@ -71,21 +71,3 @@ jobs:
               -t docker.io/suprsonicai/${{ matrix.name }}:$tag \
               ghcr.io/founden-bot/${{ matrix.name }}:0.1.0
           done
-      - name: Put the README and short description on Docker Hub
-        env:
-          HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
-          DESC: ${{ matrix.desc }}
-        run: |
-          python3 - <<'PY'
-          import json, os, pathlib, urllib.request
-          def call(method, path, body, bearer=None):
-              req = urllib.request.Request("https://hub.docker.com/v2/" + path, data=json.dumps(body).encode(), method=method,
-                                           headers={"Content-Type": "application/json", **({"Authorization": "Bearer " + bearer} if bearer else {})})
-              with urllib.request.urlopen(req, timeout=60) as r:
-                  return json.loads(r.read() or b"{}")
-          bearer = call("POST", "auth/token", {"identifier": "suprsonicai", "secret": os.environ["HUB_TOKEN"]})["access_token"]
-          name = "${{ matrix.name }}"
-          readme = pathlib.Path(f"containers/proxies/{name}/README.md").read_text()
-          done = call("PATCH", f"repositories/suprsonicai/{name}/", {"description": os.environ["DESC"][:100], "full_description": readme}, bearer)
-          print(name, len(done.get("full_description") or ""))
-          PY
