@@ -72,3 +72,11 @@ python python/client_hosted.py
 ## 12 Multi-Arch Docker Hub Containers (`linux/amd64` + `linux/arm64`)
 
 See [`starters/docker-video-suite/`](starters/docker-video-suite/README.md) and [`docker-compose.yml`](starters/docker-video-suite/docker-compose.yml) for ready-to-run Docker recipes across all 12 images on [`hub.docker.com/u/suprsonicai`](https://hub.docker.com/u/suprsonicai): `mcp-server`, `yt-dlp-suprsonic`, `yt-dlp-api`, `youtube-dataset-downloader`, `youtube-transcript`, `video-ad-breakdown`, `video-clip`, `bulk-video-downloader`, `tiktok-downloader`, `instagram-reels-downloader`, `twitter-video-downloader`, and `facebook-video-downloader`.
+
+## Self-Hosted Docker Compose Stack: n8n + yt-dlp-api + 28-Tool MCP Server
+
+Need a single copy-paste production stack? Open [`starters/docker-n8n-suprsonic-stack/`](./starters/docker-n8n-suprsonic-stack/) and run `docker compose up -d` to launch **n8n** (`:5678`), **`suprsonicai/yt-dlp-api`** (`:8000`), and **`suprsonicai/mcp-server --http`** (`:3100/mcp`) wired to ONE `SUPRSONIC_API_KEY`, complete with importable n8n workflows for cloud-safe video downloads and 1-line `/v1/apify` drop-in migration.
+
+- **25 free credits (Docker tab prefilled):** [suprsonic.ai/get-api-key?starter=video_download&lang=docker](https://suprsonic.ai/get-api-key?starter=video_download&lang=docker&utm_source=cookbook&utm_medium=readme)
+- **One-time Stripe credit packs (never expire):** [$9 Starter (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=cookbook&utm_medium=readme) | [$29 Developer (2,500 cr)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=cookbook&utm_medium=readme) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=cookbook&utm_medium=readme)
+- **Recurring Pro Plan ($29/mo, 7-day free trial):** [Start Pro 7-day trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard)
