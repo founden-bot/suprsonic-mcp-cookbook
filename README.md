@@ -68,3 +68,7 @@ python python/client_hosted.py
 - [`guides/suprsonic-vs-serpapi-outscraper-apify/`](guides/suprsonic-vs-serpapi-outscraper-apify/): Google SERP & Maps drop-in migration
 - [`guides/suprsonic-vs-elevenlabs-deepgram-zerobounce/`](guides/suprsonic-vs-elevenlabs-deepgram-zerobounce/): Voice, transcription & email verification
 - [`docs/Q1-2027-AGENT-WORKFLOWS.md`](docs/Q1-2027-AGENT-WORKFLOWS.md): Full agent workflow guide
+
+## 12 Multi-Arch Docker Hub Containers (`linux/amd64` + `linux/arm64`)
+
+See [`starters/docker-video-suite/`](starters/docker-video-suite/README.md) and [`docker-compose.yml`](starters/docker-video-suite/docker-compose.yml) for ready-to-run Docker recipes across all 12 images on [`hub.docker.com/u/suprsonicai`](https://hub.docker.com/u/suprsonicai): `mcp-server`, `yt-dlp-suprsonic`, `yt-dlp-api`, `youtube-dataset-downloader`, `youtube-transcript`, `video-ad-breakdown`, `video-clip`, `bulk-video-downloader`, `tiktok-downloader`, `instagram-reels-downloader`, `twitter-video-downloader`, and `facebook-video-downloader`.

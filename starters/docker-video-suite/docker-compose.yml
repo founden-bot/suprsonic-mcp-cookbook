@@ -1,0 +1,61 @@
+# Run Suprsonic's 12 multi-arch (linux/amd64 + linux/arm64) developer & video containers on ONE API key.
+# Free key (25 credits, no card): https://suprsonic.ai/get-api-key
+# Export SUPRSONIC_API_KEY=omk_... before running any profile below.
+services:
+  mcp-server:
+    image: suprsonicai/mcp-server:latest
+    stdin_open: true
+    environment:
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
+    profiles: ["mcp"]
+
+  yt-dlp-api:
+    image: suprsonicai/yt-dlp-api:latest
+    ports:
+      - "8080:8080"
+    environment:
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
+    profiles: ["api"]
+
+  youtube-dataset-downloader:
+    image: suprsonicai/youtube-dataset-downloader:latest
+    environment:
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
+    volumes:
+      - ./datasets:/datasets
+    command: ["kinetics-400-train", "--check"]
+    profiles: ["datasets"]
+
+  youtube-transcript:
+    image: suprsonicai/youtube-transcript:latest
+    environment:
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
+    command: ["dQw4w9WgXcQ", "--format", "json"]
+    profiles: ["transcript"]
+
+  video-ad-breakdown:
+    image: suprsonicai/video-ad-breakdown:latest
+    environment:
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
+    volumes:
+      - ./reports:/work
+    command: ["--help"]
+    profiles: ["ads"]
+
+  video-clip:
+    image: suprsonicai/video-clip:latest
+    environment:
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
+    volumes:
+      - ./clips:/clips
+    command: ["--help"]
+    profiles: ["clip"]
+
+  bulk-video-downloader:
+    image: suprsonicai/bulk-video-downloader:latest
+    environment:
+      SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
+    volumes:
+      - ./videos:/videos
+    command: ["--help"]
+    profiles: ["bulk"]
