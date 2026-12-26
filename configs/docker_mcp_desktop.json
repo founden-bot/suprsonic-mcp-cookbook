@@ -6,13 +6,10 @@
         "run",
         "--rm",
         "-i",
-        "-e",
-        "SUPRSONIC_API_KEY",
+        "-v",
+        "${HOME}/.config/suprsonic:/root/.config/suprsonic",
         "suprsonicai/mcp-server"
-      ],
-      "env": {
-        "SUPRSONIC_API_KEY": "omk_your_key"
-      }
+      ]
     }
   }
 }
