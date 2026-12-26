@@ -1,0 +1,10 @@
+services:
+  suprsonic-mcp:
+    image: suprsonicai/mcp-server:latest
+    container_name: suprsonic-mcp
+    restart: unless-stopped
+    ports:
+      - "3100:3100"
+    environment:
+      - SUPRSONIC_API_KEY=${SUPRSONIC_API_KEY}
+    command: ["--http", "--port", "3100"]

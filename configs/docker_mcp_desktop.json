@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "suprsonic": {
+      "command": "docker",
+      "args": [
+        "run",
+        "--rm",
+        "-i",
+        "-e",
+        "SUPRSONIC_API_KEY",
+        "suprsonicai/mcp-server"
+      ],
+      "env": {
+        "SUPRSONIC_API_KEY": "omk_your_key"
+      }
+    }
+  }
+}
