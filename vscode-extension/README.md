@@ -18,7 +18,7 @@ Connect **Suprsonic's hosted MCP server (28 AI agent tools)** to GitHub Copilot 
 
 ## Quick Start
 
-1. Install this extension in VS Code, Cursor, or Windsurf.
+1. Install from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=suprsonic.suprsonic-mcp) (`code --install-extension suprsonic.suprsonic-mcp`), or install the `.vsix` in Cursor or Windsurf.
 2. Open the Command Palette (`Cmd+Shift+P` / `Ctrl+Shift+P`) and run **Suprsonic: Sign In (25 Free Credits)**.
 3. Start using Suprsonic tools in Copilot Agent Mode, or run **Suprsonic: Configure MCP Server** to write `.vscode/mcp.json` / `.cursor/mcp.json`.
 
