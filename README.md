@@ -11,7 +11,7 @@
   - Video Download, Clipping & Captions: `https://suprsonic.ai/v1/mcp/video`
   - Keyless Pay-Per-Call (x402 / Stripe MPP): `https://suprsonic.ai/api/pay/mcp`
 - **5 Official MCP Registry OCI Containers (`v0.4.0`, `amd64` + `arm64`, 1-click in-chat device login, no env var required):** `docker run --rm -i -v ~/.config/suprsonic:/root/.config/suprsonic suprsonicai/mcp-server` (full 27+ live tools) or focused servers `suprsonicai/web-mcp-server`, `suprsonicai/video-mcp-server`, `suprsonicai/voice-mcp-server`, and `suprsonicai/enrichment-mcp-server`. Built-in `suprsonic_connect` opens a 1-click `https://suprsonic.ai/app/connect?code=...` link, grants 25 free credits (no card), and activates in-session with zero restart; `suprsonic_account_billing` + HTTP 402 surface signed 1-click Stripe top-up & Pro 7-day trial links.
-- **Full 32-Container Multi-Arch Docker Hub Suite:** [hub.docker.com/u/suprsonicai](https://hub.docker.com/u/suprsonicai) (5 MCP OCI servers (`v0.4.1`) + 27 CLI/API containers (`v0.2.0` with 1-click `--login`) across video, web scraping, screenshots, audio transcription, subtitles, background removal, deep research, Google Maps, SERP, email finder/verification, company enrichment, tech stack intel, code sandbox, TTS, invoice OCR, and `apify-proxy`).
+- **Full 38-Container Multi-Arch Docker Hub Suite:** [hub.docker.com/u/suprsonicai](https://hub.docker.com/u/suprsonicai) (5 MCP OCI servers (`v0.4.1`) + 27 CLI/API containers (`v0.2.0` with 1-click `--login`) across video, web scraping, screenshots, audio transcription, subtitles, background removal, deep research, Google Maps, SERP, email finder/verification, company enrichment, tech stack intel, code sandbox, TTS, invoice OCR, and `apify-proxy`).
 - **Standalone Python Agent SDK Repos (`v0.1.2`):** [founden-bot/openai-agents-suprsonic](https://github.com/founden-bot/openai-agents-suprsonic) and [founden-bot/google-adk-suprsonic](https://github.com/founden-bot/google-adk-suprsonic)
 - **Local stdio MCP CLI:** `npx -y suprsonic-mcp`
 - **Official MCP Registry:** `registry.modelcontextprotocol.io` (`ai.suprsonic`)
@@ -71,7 +71,7 @@ python python/client_hosted.py
 - [`guides/suprsonic-vs-elevenlabs-deepgram-zerobounce/`](guides/suprsonic-vs-elevenlabs-deepgram-zerobounce/): Voice, transcription & email verification
 - [`docs/Q1-2027-AGENT-WORKFLOWS.md`](docs/Q1-2027-AGENT-WORKFLOWS.md): Full agent workflow guide
 
-## 12 Multi-Arch Docker Hub Containers (`linux/amd64` + `linux/arm64`)
+## 38 Multi-Arch Docker Hub Containers (`linux/amd64` + `linux/arm64`)
 
 See [`starters/docker-video-suite/`](starters/docker-video-suite/README.md) and [`docker-compose.yml`](starters/docker-video-suite/docker-compose.yml) for ready-to-run Docker recipes across all 12 images on [`hub.docker.com/u/suprsonicai`](https://hub.docker.com/u/suprsonicai): `mcp-server`, `yt-dlp-suprsonic`, `yt-dlp-api`, `youtube-dataset-downloader`, `youtube-transcript`, `video-ad-breakdown`, `video-clip`, `bulk-video-downloader`, `tiktok-downloader`, `instagram-reels-downloader`, `twitter-video-downloader`, and `facebook-video-downloader`.
 

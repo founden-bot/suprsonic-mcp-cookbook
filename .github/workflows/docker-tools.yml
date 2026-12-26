@@ -1,4 +1,4 @@
-name: Docker Tool Containers (16 Multi-Arch CLIs)
+name: Docker Tool Containers (22 Multi-Arch CLIs)
 
 on:
   push:
@@ -65,6 +65,24 @@ jobs:
           - name: code-sandbox
             desc: "Instant cloud Python, JavaScript & Bash sandboxed code execution CLI for AI agents (zero local setup)"
             grep: "sandbox"
+          - name: people-enrichment
+            desc: "B2B people and LinkedIn profile enrichment CLI to JSON/CSV (3 cr/match, $0 on misses)"
+            grep: "enrichment"
+          - name: file-converter
+            desc: "Universal cloud file converter CLI (DOCX, PDF, PPTX, XLSX, HTML, PNG, WebP, SVG; zero LibreOffice)"
+            grep: "converter"
+          - name: json-extractor
+            desc: "Structured JSON extractor CLI for any URL, PDF or text with custom JSON Schema (3 cr, $0 on error)"
+            grep: "JSON"
+          - name: ai-image-generator
+            desc: "Zero-GPU cloud AI image generator CLI (512px to 4K, 1:1/16:9/9:16, direct file download)"
+            grep: "image"
+          - name: sound-effects-generator
+            desc: "Zero-GPU cloud AI sound effects and short music loop generator CLI to MP3 (4 cr, $0 on error)"
+            grep: "sound"
+          - name: domain-checker
+            desc: "Live domain availability, pricing and AI business name generator CLI (JSON/CSV)"
+            grep: "domain"
     steps:
       - uses: actions/checkout@v5
       - uses: docker/setup-qemu-action@v3
