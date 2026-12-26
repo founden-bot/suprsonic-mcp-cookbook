@@ -86,7 +86,7 @@ jobs:
           ! echo "$RESP" | grep -q '"name": "phones"'
       - name: Build and push multi-arch OCI MCP images (amd64 + arm64)
         run: |
-          TAGS="-t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:latest -t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:0.3.9 -t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:0.4.0 -t docker.io/suprsonicai/${{ matrix.image }}:latest -t docker.io/suprsonicai/${{ matrix.image }}:0.3.9 -t docker.io/suprsonicai/${{ matrix.image }}:0.4.0"
+          TAGS="-t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:latest -t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:0.3.9 -t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:0.4.0 -t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:0.4.1 -t docker.io/suprsonicai/${{ matrix.image }}:latest -t docker.io/suprsonicai/${{ matrix.image }}:0.3.9 -t docker.io/suprsonicai/${{ matrix.image }}:0.4.0 -t docker.io/suprsonicai/${{ matrix.image }}:0.4.1"
           if [ -n "${{ matrix.extra_tag }}" ]; then
             TAGS="$TAGS -t ghcr.io/founden-bot/${{ matrix.ghcr_name }}:${{ matrix.extra_tag }} -t docker.io/suprsonicai/${{ matrix.image }}:${{ matrix.extra_tag }}"
           fi

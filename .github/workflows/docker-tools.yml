@@ -64,6 +64,7 @@ jobs:
         run: |
           docker build -q -t test-${{ matrix.name }} containers/${{ matrix.name }}
           docker run --rm test-${{ matrix.name }} --help | grep -qi "${{ matrix.grep }}"
+          docker run --rm test-${{ matrix.name }} --help | grep -q -- "--login"
       - name: Build and push multi-arch images (amd64 + arm64)
         run: >
           docker buildx build --push --platform linux/amd64,linux/arm64
@@ -71,7 +72,7 @@ jobs:
           --label "org.opencontainers.image.description=${{ matrix.desc }}"
           --label org.opencontainers.image.licenses=MIT
           -t ghcr.io/founden-bot/${{ matrix.name }}:latest
-          -t ghcr.io/founden-bot/${{ matrix.name }}:0.1.0
+          -t ghcr.io/founden-bot/${{ matrix.name }}:0.2.0
           -t docker.io/suprsonicai/${{ matrix.name }}:latest
-          -t docker.io/suprsonicai/${{ matrix.name }}:0.1.0
+          -t docker.io/suprsonicai/${{ matrix.name }}:0.2.0
           containers/${{ matrix.name }}

@@ -28,7 +28,7 @@ from typing import Any
 BASE_URL = os.environ.get("SUPRSONIC_BASE_URL", "https://suprsonic.ai").rstrip("/")
 MCP_URL = os.environ.get("SUPRSONIC_MCP_URL", f"{BASE_URL}/v1/mcp")
 SERVER_SLUG = os.environ.get("SUPRSONIC_MCP_SLUG", "mcp")
-VERSION = "0.4.0"
+VERSION = "0.4.1"
 USER_AGENT = f"suprsonic-docker-mcp-{SERVER_SLUG}/{VERSION}"
 UNAVAILABLE_TOOLS = frozenset({"phones"})
 
@@ -336,21 +336,43 @@ def _parse_response(raw: str) -> list[dict[str, Any]]:
     return out
 
 
-def _billing_hint_from_headers(headers: Any, status: int) -> str:
-    if not headers:
-        return ""
-    topup = headers.get("X-Suprsonic-Topup-Url")
-    vol = headers.get("X-Suprsonic-Volume-Url")
-    annual = headers.get("X-Suprsonic-Annual-Pass-Url")
+def _extract_402_links(body: str) -> tuple[str | None, str | None, str | None]:
+    """Extract signed no-login pack URL, signed no-login Pro trial URL (/plan-pay), and tell_user from RFC 7807 402 body."""
+    try:
+        parsed = json.loads(body) if body else {}
+    except Exception:
+        return None, None, None
+    if not isinstance(parsed, dict):
+        return None, None, None
+    err = parsed.get("error") if isinstance(parsed.get("error"), dict) else (
+        parsed.get("detail") if isinstance(parsed.get("detail"), dict) else {}
+    )
+    pay_url = err.get("payment_url") or err.get("checkout_url")
+    trial_url = None
+    for offer in (err.get("offers") or []):
+        if isinstance(offer, dict) and offer.get("kind") == "trial" and offer.get("url"):
+            trial_url = str(offer["url"])
+            break
+    tell_user = str(err["tell_user"]) if err.get("tell_user") else None
+    return (str(pay_url) if pay_url else None), trial_url, tell_user
+
+
+def _billing_hint_from_headers(headers: Any, status: int, body: str = "") -> str:
+    topup = headers.get("X-Suprsonic-Topup-Url") if headers else None
+    vol = headers.get("X-Suprsonic-Volume-Url") if headers else None
+    annual = headers.get("X-Suprsonic-Annual-Pass-Url") if headers else None
+    body_pay, body_trial, _ = _extract_402_links(body) if status == 402 else (None, None, None)
     parts: list[str] = []
-    if topup:
-        parts.append(f"1-click credit pack: {topup}")
+    if body_pay or topup:
+        parts.append(f"1-click credit pack: {body_pay or topup}")
+    if body_trial:
+        parts.append(f"1-click Pro Plan 7-day trial ($0 today, no login): {body_trial}")
+    elif status == 402:
+        parts.append(f"Pro Plan ($29/mo, 7-day free trial): {BASE_URL}/app/subscription?plan=pro&sent_by=api_402&screen_hint=signup")
     if vol:
         parts.append(f"Volume balance: {vol}")
     if annual:
         parts.append(f"Pro Annual Pass ($290, 24k cr): {annual}")
-    if status == 402:
-        parts.append(f"Pro Plan ($29/mo, 7-day free trial): {BASE_URL}/app/subscription?plan=pro&sent_by=api_402&screen_hint=signup")
     return f"\n\n[Top up Suprsonic credits (no login for signed links): {' | '.join(parts)}]" if parts else ""
 
 
@@ -441,7 +463,7 @@ def _forward(req_obj: dict[str, Any]) -> list[dict[str, Any]]:
             return msgs
     except urllib.error.HTTPError as exc:
         body = exc.read().decode("utf-8", errors="replace")
-        hint = _billing_hint_from_headers(exc.headers, exc.code)
+        hint = _billing_hint_from_headers(exc.headers, exc.code, body)
         try:
             parsed = _parse_response(body)
             if parsed:
