@@ -1,6 +1,6 @@
 # Suprsonic MCP Cookbook & Multi-Framework AI Agent Starters
 
-> **GitHub Template Repository:** Click **Use this template** to spin up runnable AI-agent, Docker MCP, n8n, Make.com, and Apify-migration workflows wired to **one `SUPRSONIC_API_KEY`** across 28 live web-data, B2B enrichment, video, and voice capabilities.
+> **GitHub Template Repository:** Click **Use this template** to spin up runnable AI-agent, Docker MCP, n8n, Make.com, and Apify-migration workflows wired to **one `SUPRSONIC_API_KEY`** across 27+ live web-data, B2B enrichment, video, and voice capabilities.
 
 - **Try zero-login live playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground)
 - **Hosted MCP (all 28 tools):** `https://suprsonic.ai/v1/mcp` (`Authorization: Bearer $SUPRSONIC_API_KEY`)
@@ -10,7 +10,9 @@
   - Voice TTS & Transcription: `https://suprsonic.ai/v1/mcp/voice`
   - Video Download, Clipping & Captions: `https://suprsonic.ai/v1/mcp/video`
   - Keyless Pay-Per-Call (x402 / Stripe MPP): `https://suprsonic.ai/api/pay/mcp`
-- **Multi-arch Docker Hub MCP image (amd64 & arm64):** `docker run --rm -i -e SUPRSONIC_API_KEY=omk_your_key suprsonicai/mcp-server`
+- **5 Official MCP Registry OCI Containers (`v0.4.0`, `amd64` + `arm64`, 1-click in-chat device login, no env var required):** `docker run --rm -i -v ~/.config/suprsonic:/root/.config/suprsonic suprsonicai/mcp-server` (full 27+ live tools) or focused servers `suprsonicai/web-mcp-server`, `suprsonicai/video-mcp-server`, `suprsonicai/voice-mcp-server`, and `suprsonicai/enrichment-mcp-server`. Built-in `suprsonic_connect` opens a 1-click `https://suprsonic.ai/app/connect?code=...` link, grants 25 free credits (no card), and activates in-session with zero restart; `suprsonic_account_billing` + HTTP 402 surface signed 1-click Stripe top-up & Pro 7-day trial links.
+- **Full 26-Container Multi-Arch Docker Hub Suite:** [hub.docker.com/u/suprsonicai](https://hub.docker.com/u/suprsonicai) (5 MCP OCI servers + 21 CLI/API containers across video, web scraping, screenshots, audio transcription, Google Maps, SERP, email verification, company enrichment, TTS, invoice OCR, and `apify-proxy`).
+- **Standalone Python Agent SDK Repos (`v0.1.2`):** [founden-bot/openai-agents-suprsonic](https://github.com/founden-bot/openai-agents-suprsonic) and [founden-bot/google-adk-suprsonic](https://github.com/founden-bot/google-adk-suprsonic)
 - **Local stdio MCP CLI:** `npx -y suprsonic-mcp`
 - **Official MCP Registry:** `registry.modelcontextprotocol.io` (`ai.suprsonic`)
 - **Machine-readable discovery:** [`/.well-known/mcp.json`](https://suprsonic.ai/.well-known/mcp.json) | [`/facts.json`](https://suprsonic.ai/facts.json) | [`/llms.txt`](https://suprsonic.ai/llms.txt) | [`/openapi.json`](https://suprsonic.ai/openapi.json) | [`/briefs`](https://suprsonic.ai/briefs)
