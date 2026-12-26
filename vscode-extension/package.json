@@ -1,0 +1,121 @@
+{
+  "name": "suprsonic-mcp",
+  "displayName": "Suprsonic: MCP Server & AI Agent Tools",
+  "description": "Connect Suprsonic's hosted MCP server (28 AI agent tools) in VS Code, Cursor & Windsurf with 1-click sign-in, plus inline web scrape, video transcript, Google SERP, company enrichment & email verification.",
+  "version": "1.0.0",
+  "publisher": "suprsonic",
+  "license": "MIT",
+  "homepage": "https://suprsonic.ai/vscode",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/suprsonic-mcp-cookbook"
+  },
+  "bugs": {
+    "url": "https://github.com/founden-bot/suprsonic-mcp-cookbook/issues"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "AI",
+    "Other",
+    "Data Science"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "copilot",
+    "ai-agent",
+    "web-scraper",
+    "youtube-transcript",
+    "serp",
+    "email-verifier",
+    "cursor",
+    "windsurf",
+    "suprsonic"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./src/extension.js",
+  "scripts": {
+    "test": "node --test test/core.test.js"
+  },
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "suprsonic.mcpProvider",
+        "label": "Suprsonic MCP (28 AI Agent Tools)"
+      }
+    ],
+    "configuration": {
+      "title": "Suprsonic",
+      "properties": {
+        "suprsonic.serverProfile": {
+          "type": "string",
+          "enum": [
+            "all",
+            "video",
+            "web",
+            "enrich",
+            "voice"
+          ],
+          "default": "all",
+          "description": "Hosted Suprsonic MCP server profile exposed to GitHub Copilot and MCP clients."
+        },
+        "suprsonic.baseUrl": {
+          "type": "string",
+          "default": "https://suprsonic.ai",
+          "description": "Suprsonic API base URL."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "suprsonic.signIn",
+        "title": "Suprsonic: Sign In (25 Free Credits)"
+      },
+      {
+        "command": "suprsonic.setApiKey",
+        "title": "Suprsonic: Set API Key"
+      },
+      {
+        "command": "suprsonic.status",
+        "title": "Suprsonic: Check Account & Credits"
+      },
+      {
+        "command": "suprsonic.configureMcp",
+        "title": "Suprsonic: Configure MCP Server (.vscode/mcp.json or .cursor/mcp.json)"
+      },
+      {
+        "command": "suprsonic.scrapeUrl",
+        "title": "Suprsonic: Scrape URL to Markdown"
+      },
+      {
+        "command": "suprsonic.videoTranscript",
+        "title": "Suprsonic: Get Video Transcript (YouTube / TikTok)"
+      },
+      {
+        "command": "suprsonic.webSearch",
+        "title": "Suprsonic: Google Search (SERP)"
+      },
+      {
+        "command": "suprsonic.enrichCompany",
+        "title": "Suprsonic: Enrich Company by Domain"
+      },
+      {
+        "command": "suprsonic.verifyEmail",
+        "title": "Suprsonic: Verify Email Address"
+      },
+      {
+        "command": "suprsonic.siteIntel",
+        "title": "Suprsonic: Inspect Site Tech Stack & DNS"
+      },
+      {
+        "command": "suprsonic.upgrade",
+        "title": "Suprsonic: Start Free 7-Day Pro Trial or Buy $9 Credit Pack"
+      }
+    ]
+  }
+}

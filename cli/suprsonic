@@ -1,0 +1,627 @@
+#!/usr/bin/env python3
+"""Suprsonic CLI: zero-dependency terminal client for Suprsonic's 28 AI agent & web data APIs.
+
+Install via Homebrew:
+    brew tap founden-bot/suprsonic https://github.com/founden-bot/suprsonic-mcp-cookbook.git
+    brew install founden-bot/suprsonic/suprsonic
+
+Connect once (25 free credits, no card):
+    suprsonic login
+
+Then run any tool or wire MCP into Claude Code, Cursor, VS Code, Windsurf, or Codex:
+    suprsonic search "latest AI agent benchmarks"
+    suprsonic scrape https://example.com
+    suprsonic transcript https://www.youtube.com/watch?v=jNQXAC9IVRw
+    suprsonic video https://www.youtube.com/watch?v=jNQXAC9IVRw --format mp3
+    suprsonic enrich stripe.com
+    suprsonic email-verify support@suprsonic.ai
+    suprsonic mcp-install claude-code
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import webbrowser
+from pathlib import Path
+from typing import Any, Callable
+
+__version__ = "1.0.0"
+
+DEFAULT_BASE_URL = "https://suprsonic.ai"
+GRANT_TYPE = "urn:ietf:params:oauth:grant-type:device_code"
+USER_AGENT = f"suprsonic-cli/{__version__}"
+
+STARTER_PACK_FALLBACK = "https://suprsonic.ai/get-api-key?buy_pack=starter_500&sent_by=cli_402"
+PRO_TRIAL_FALLBACK = "https://suprsonic.ai/app/subscription?plan=pro&screen_hint=signup&sent_by=cli_402"
+
+MCP_ENDPOINTS: dict[str, str] = {
+    "all": "https://suprsonic.ai/v1/mcp",
+    "video": "https://suprsonic.ai/v1/mcp/video",
+    "web": "https://suprsonic.ai/v1/mcp/web/connect",
+    "enrich": "https://suprsonic.ai/v1/mcp/enrich/connect",
+    "voice": "https://suprsonic.ai/v1/mcp/voice/connect",
+}
+
+
+class CliError(Exception):
+    """Structured error from the Suprsonic CLI."""
+
+    def __init__(self, message: str, status: int | None = None, payload: dict[str, Any] | None = None):
+        super().__init__(message)
+        self.status = status
+        self.payload = payload or {}
+
+
+def base_url() -> str:
+    return (os.environ.get("SUPRSONIC_BASE_URL") or DEFAULT_BASE_URL).rstrip("/")
+
+
+def key_file() -> Path:
+    xdg = os.environ.get("XDG_CONFIG_HOME")
+    root = Path(xdg) if xdg else Path.home() / ".config"
+    return root / "suprsonic" / "key"
+
+
+def saved_key() -> str:
+    try:
+        return key_file().read_text(encoding="utf-8").strip()
+    except (OSError, ValueError, RuntimeError):
+        return ""
+
+
+def save_key(key: str) -> Path:
+    dest = key_file()
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_name(f"key.{os.getpid()}")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as fh:
+        fh.write(key.strip() + "\n")
+    os.replace(tmp, dest)
+    return dest
+
+
+def resolve_key(explicit: str | None = None) -> str:
+    key = (explicit or os.environ.get("SUPRSONIC_API_KEY") or "").strip() or saved_key()
+    if not key:
+        raise CliError(
+            "No Suprsonic API key found. Run `suprsonic login` (25 free credits, no card) "
+            "or set SUPRSONIC_API_KEY. Sign up at https://suprsonic.ai/get-api-key?utm_source=homebrew&utm_medium=cli"
+        )
+    return key
+
+
+def _http_request(
+    method: str,
+    url: str,
+    *,
+    headers: dict[str, str] | None = None,
+    json_body: dict[str, Any] | None = None,
+    form_body: dict[str, str] | None = None,
+    timeout: float = 120.0,
+) -> tuple[int, dict[str, Any]]:
+    req_headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    if headers:
+        req_headers.update(headers)
+    data: bytes | None = None
+    if json_body is not None:
+        data = json.dumps(json_body).encode("utf-8")
+        req_headers["Content-Type"] = "application/json"
+    elif form_body is not None:
+        data = urllib.parse.urlencode(form_body).encode("utf-8")
+        req_headers["Content-Type"] = "application/x-www-form-urlencoded"
+
+    req = urllib.request.Request(url, data=data, headers=req_headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read().decode("utf-8", errors="replace")
+            status = resp.status
+    except urllib.error.HTTPError as err:
+        raw = err.read().decode("utf-8", errors="replace") if err.fp else ""
+        status = err.code
+    except urllib.error.URLError as err:
+        raise CliError(f"Could not reach Suprsonic ({url}): {err.reason}") from err
+
+    try:
+        parsed = json.loads(raw) if raw.strip() else {}
+    except ValueError:
+        parsed = {"title": f"HTTP {status}", "detail": raw.strip()[:400]}
+    if not isinstance(parsed, dict):
+        parsed = {"title": f"HTTP {status}", "detail": str(parsed)[:400]}
+    return status, parsed
+
+
+def extract_402_links(payload: dict[str, Any]) -> dict[str, str]:
+    """Extract signed Stripe credit-pack and Pro-trial links from nested or flat RFC 7807 402 responses."""
+    sources: list[dict[str, Any]] = [payload]
+    for key in ("detail", "error", "data"):
+        val = payload.get(key)
+        if isinstance(val, dict):
+            sources.append(val)
+
+    pack_url = ""
+    plan_url = ""
+    for src in sources:
+        if not pack_url:
+            for field in ("pack_pay_link", "pack_pay_url", "buy_credits_url", "checkout_url", "payment_url"):
+                cand = src.get(field)
+                if isinstance(cand, str) and cand.startswith("http"):
+                    pack_url = cand
+                    break
+        if not plan_url:
+            for field in ("plan_pay_link", "plan_pay_url", "trial_url", "pro_trial_url"):
+                cand = src.get(field)
+                if isinstance(cand, str) and cand.startswith("http"):
+                    plan_url = cand
+                    break
+
+    return {
+        "pack_url": pack_url or STARTER_PACK_FALLBACK,
+        "plan_url": plan_url or PRO_TRIAL_FALLBACK,
+    }
+
+
+def format_error(status: int, payload: dict[str, Any]) -> str:
+    detail = payload.get("detail")
+    err_obj = payload.get("error")
+    msg = ""
+    if isinstance(detail, dict):
+        msg = str(detail.get("detail") or detail.get("title") or detail.get("message") or "")
+    elif isinstance(detail, str) and detail:
+        msg = detail
+    elif isinstance(err_obj, dict):
+        msg = str(err_obj.get("detail") or err_obj.get("title") or err_obj.get("message") or "")
+    else:
+        msg = str(payload.get("title") or payload.get("message") or f"HTTP {status}")
+
+    lines = [f"Error (HTTP {status}): {msg}"]
+    if status == 402:
+        links = extract_402_links(payload)
+        lines.append("")
+        lines.append("Add credits without leaving your terminal:")
+        lines.append(f"  - Start Free 7-day Pro Trial (300 credits, $0 today): {links['plan_url']}")
+        lines.append(f"  - Buy 500 non-expiring credits ($9 once):             {links['pack_url']}")
+    return "\n".join(lines)
+
+
+def call_agent(
+    capability: str,
+    params: dict[str, Any],
+    *,
+    api_key: str | None = None,
+    transport: Callable[..., tuple[int, dict[str, Any]]] = _http_request,
+) -> dict[str, Any]:
+    key = resolve_key(api_key)
+    url = f"{base_url()}/v1/agent"
+    status, body = transport(
+        "POST",
+        url,
+        headers={"Authorization": f"Bearer {key}"},
+        json_body={"capability": capability, "params": params},
+    )
+    if status >= 400 or body.get("success") is False:
+        raise CliError(format_error(status, body), status=status, payload=body)
+    return body
+
+
+def get_account(
+    api_key: str,
+    *,
+    transport: Callable[..., tuple[int, dict[str, Any]]] = _http_request,
+) -> dict[str, Any] | None:
+    status, body = transport(
+        "GET",
+        f"{base_url()}/v1/account",
+        headers={"Authorization": f"Bearer {api_key}"},
+        timeout=30.0,
+    )
+    if status in (401, 403):
+        return None
+    if status >= 400:
+        raise CliError(format_error(status, body), status=status, payload=body)
+    data = body.get("data")
+    return data if isinstance(data, dict) else body
+
+
+def device_login(
+    program: str = "suprsonic-cli",
+    *,
+    open_browser: bool = True,
+    say: Callable[[str], None] = print,
+    sleep: Callable[[float], None] = time.sleep,
+    transport: Callable[..., tuple[int, dict[str, Any]]] = _http_request,
+) -> str:
+    status, asked = transport(
+        "POST",
+        f"{base_url()}/v1/oauth/device",
+        form_body={"client_id": program},
+        timeout=30.0,
+    )
+    if status != 200 or not asked.get("device_code"):
+        raise CliError(
+            str(asked.get("error_description") or asked.get("detail") or f"Device login failed (HTTP {status})"),
+            status=status,
+            payload=asked,
+        )
+    verify_url = str(asked.get("verification_uri_complete") or asked.get("verification_uri") or "")
+    user_code = str(asked.get("user_code") or "")
+    expires_in = int(asked.get("expires_in") or 600)
+    token_endpoint = str(asked.get("token_endpoint") or f"{base_url()}/v1/oauth/token")
+    interval = float(asked.get("interval") or 5)
+
+    say(f"Open this link to connect Suprsonic ({user_code}):\n\n  {verify_url}\n")
+    say(f"New accounts receive 25 free credits with no card required. Waiting up to {max(1, expires_in // 60)} min...")
+    if open_browser and verify_url:
+        try:
+            webbrowser.open(verify_url)
+        except Exception:
+            pass
+
+    deadline = time.monotonic() + expires_in
+    while time.monotonic() < deadline:
+        sleep(interval)
+        _, answer = transport(
+            "POST",
+            token_endpoint,
+            form_body={"grant_type": GRANT_TYPE, "device_code": str(asked["device_code"])},
+            timeout=30.0,
+        )
+        if answer.get("access_token"):
+            return str(answer["access_token"])
+        err = answer.get("error")
+        if err == "slow_down":
+            interval += 5
+        elif err in ("access_denied", "expired_token", "invalid_grant"):
+            raise CliError(str(answer.get("error_description") or err))
+    raise CliError("Sign-in timed out. Run `suprsonic login` again to get a fresh link.")
+
+
+def render_mcp_config(client: str, server: str = "all", api_key: str = "") -> tuple[str, Path | None]:
+    endpoint = MCP_ENDPOINTS[server]
+    key_ref = api_key or "${SUPRSONIC_API_KEY}"
+    server_name = "suprsonic" if server == "all" else f"suprsonic-{server}"
+
+    if client == "claude-code":
+        cmd = f"claude mcp add --transport http {server_name} {endpoint}"
+        return cmd, None
+
+    if client == "codex":
+        toml = (
+            f"[mcp_servers.{server_name}]\n"
+            f'url = "{endpoint}"\n'
+            f'bearer_token_env_var = "SUPRSONIC_API_KEY"\n'
+        )
+        return toml, Path.home() / ".codex" / "config.toml"
+
+    if client == "vscode":
+        obj = {
+            "servers": {
+                server_name: {
+                    "type": "http",
+                    "url": endpoint,
+                    "headers": {"Authorization": f"Bearer {key_ref}"},
+                }
+            }
+        }
+        return json.dumps(obj, indent=2) + "\n", Path.cwd() / ".vscode" / "mcp.json"
+
+    if client == "cursor":
+        obj = {
+            "mcpServers": {
+                server_name: {
+                    "url": endpoint,
+                    "headers": {"Authorization": f"Bearer {key_ref}"},
+                }
+            }
+        }
+        return json.dumps(obj, indent=2) + "\n", Path.home() / ".cursor" / "mcp.json"
+
+    if client == "windsurf":
+        obj = {
+            "mcpServers": {
+                server_name: {
+                    "serverUrl": endpoint,
+                    "headers": {"Authorization": f"Bearer {key_ref}"},
+                }
+            }
+        }
+        return json.dumps(obj, indent=2) + "\n", Path.home() / ".codeium" / "windsurf" / "mcp_config.json"
+
+    raise CliError(f"Unsupported MCP client: {client}")
+
+
+def write_mcp_config(client: str, server: str = "all", api_key: str = "") -> Path:
+    snippet, target = render_mcp_config(client, server=server, api_key=api_key)
+    if target is None:
+        raise CliError("claude-code uses a CLI command directly; run the printed `claude mcp add` command.")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if client == "codex":
+        existing = target.read_text(encoding="utf-8") if target.exists() else ""
+        header = snippet.splitlines()[0]
+        if header not in existing:
+            sep = "\n" if existing and not existing.endswith("\n") else ""
+            target.write_text(existing + sep + ("\n" if existing else "") + snippet, encoding="utf-8")
+        return target
+
+    new_doc = json.loads(snippet)
+    top_key = "servers" if client == "vscode" else "mcpServers"
+    merged: dict[str, Any] = {}
+    if target.exists():
+        try:
+            loaded = json.loads(target.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                merged = loaded
+        except ValueError:
+            merged = {}
+    section = merged.get(top_key)
+    if not isinstance(section, dict):
+        section = {}
+    section.update(new_doc[top_key])
+    merged[top_key] = section
+    target.write_text(json.dumps(merged, indent=2) + "\n", encoding="utf-8")
+    return target
+
+
+def _print_result(result: dict[str, Any], as_json: bool, capability: str) -> None:
+    if as_json:
+        print(json.dumps(result, indent=2))
+        return
+    data = result.get("data")
+    if not isinstance(data, dict):
+        print(json.dumps(result, indent=2))
+        return
+
+    if capability == "scrape":
+        content = data.get("markdown") or data.get("content") or data.get("html") or ""
+        if content:
+            print(content)
+            return
+    elif capability == "search":
+        results = data.get("results") or data.get("organic_results") or []
+        if isinstance(results, list) and results:
+            for idx, item in enumerate(results, 1):
+                if isinstance(item, dict):
+                    title = item.get("title") or "(untitled)"
+                    link = item.get("url") or item.get("link") or ""
+                    snip = item.get("snippet") or item.get("description") or ""
+                    print(f"{idx}. {title}\n   {link}")
+                    if snip:
+                        print(f"   {snip}")
+            return
+    elif capability == "video-info":
+        captions = data.get("captions") or data.get("transcript")
+        if isinstance(captions, str) and captions.strip():
+            print(captions)
+            return
+        if isinstance(captions, dict):
+            text = captions.get("text") or captions.get("transcript")
+            if isinstance(text, str) and text.strip():
+                print(text)
+                return
+
+    print(json.dumps(data, indent=2))
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="suprsonic",
+        description="Suprsonic CLI: web search, scraping, video transcripts/downloads, enrichment, and MCP setup.",
+    )
+    parser.add_argument("--version", action="version", version=f"suprsonic {__version__}")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_login = sub.add_parser("login", help="Connect this machine to your Suprsonic account (25 free credits)")
+    p_login.add_argument("--name", default="suprsonic-cli", help="Key label shown in your Suprsonic dashboard")
+    p_login.add_argument("--key", default="", help="Save an existing omk_ API key directly without browser flow")
+    p_login.add_argument("--no-browser", action="store_true", help="Print the verification URL without opening a browser")
+
+    p_status = sub.add_parser("status", help="Show signed-in account, credits remaining, and key path")
+    p_status.add_argument("--json", action="store_true")
+
+    sub.add_parser("logout", help="Remove the saved key on this machine")
+
+    p_search = sub.add_parser("search", help="Google SERP & AI search")
+    p_search.add_argument("query")
+    p_search.add_argument("--num", type=int, default=10)
+    p_search.add_argument("--country", default="us")
+    p_search.add_argument("--mode", choices=("serp", "ai", "both"), default=None)
+    p_search.add_argument("--json", action="store_true")
+
+    p_scrape = sub.add_parser("scrape", help="Scrape any webpage to clean LLM Markdown")
+    p_scrape.add_argument("url")
+    p_scrape.add_argument("--output", choices=("markdown", "html"), default="markdown")
+    p_scrape.add_argument("--mode", choices=("fast", "thorough"), default=None)
+    p_scrape.add_argument("--json", action="store_true")
+
+    p_tx = sub.add_parser("transcript", help="Fetch YouTube or TikTok captions/transcript (1 credit)")
+    p_tx.add_argument("url")
+    p_tx.add_argument("--lang", default="en")
+    p_tx.add_argument("--timestamps", action="store_true")
+    p_tx.add_argument("--json", action="store_true")
+
+    p_vid = sub.add_parser("video", help="Download public video or MP3/M4A audio (YouTube, TikTok, Instagram, Facebook, X)")
+    p_vid.add_argument("url")
+    p_vid.add_argument("--quality", default="720")
+    p_vid.add_argument("--format", choices=("mp4", "mp3", "m4a"), default="mp4")
+    p_vid.add_argument("--start", type=float, default=None)
+    p_vid.add_argument("--end", type=float, default=None)
+    p_vid.add_argument("--json", action="store_true")
+
+    p_enrich = sub.add_parser("enrich", help="Enrich a company by domain")
+    p_enrich.add_argument("domain")
+    p_enrich.add_argument("--company", default=None)
+    p_enrich.add_argument("--json", action="store_true")
+
+    p_ev = sub.add_parser("email-verify", help="Verify an email address in real time")
+    p_ev.add_argument("email")
+    p_ev.add_argument("--json", action="store_true")
+
+    p_ef = sub.add_parser("email-find", help="Find a verified work email address")
+    p_ef.add_argument("first_name")
+    p_ef.add_argument("last_name")
+    p_ef.add_argument("domain")
+    p_ef.add_argument("--json", action="store_true")
+
+    p_si = sub.add_parser("site-intel", help="Inspect domain DNS, SSL, WHOIS, tech stack, and hosting")
+    p_si.add_argument("domain")
+    p_si.add_argument("--mode", choices=("overview", "full"), default="overview")
+    p_si.add_argument("--json", action="store_true")
+
+    p_res = sub.add_parser("research", help="Run multi-step cited Deep Research")
+    p_res.add_argument("query")
+    p_res.add_argument("--depth", choices=("standard", "deep"), default="standard")
+    p_res.add_argument("--json", action="store_true")
+
+    p_ss = sub.add_parser("screenshot", help="Capture a rendered webpage screenshot")
+    p_ss.add_argument("url")
+    p_ss.add_argument("--full-page", action="store_true")
+    p_ss.add_argument("--json", action="store_true")
+
+    p_inv = sub.add_parser("invoice", help="Extract structured JSON from an invoice or receipt URL")
+    p_inv.add_argument("document_url")
+    p_inv.add_argument("--json", action="store_true")
+
+    p_run = sub.add_parser("run", help="Call any of Suprsonic's 28 capabilities with JSON params")
+    p_run.add_argument("capability")
+    p_run.add_argument("params_json", nargs="?", default="{}")
+    p_run.add_argument("--json", action="store_true")
+
+    p_mcp = sub.add_parser("mcp-install", help="Print or write Suprsonic hosted MCP config for your AI editor")
+    p_mcp.add_argument("client", choices=("claude-code", "cursor", "vscode", "windsurf", "codex"))
+    p_mcp.add_argument("--server", choices=tuple(MCP_ENDPOINTS.keys()), default="all")
+    p_mcp.add_argument("--write", action="store_true", help="Write config file automatically (vscode, cursor, windsurf, codex)")
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    try:
+        if args.command == "logout":
+            existed = key_file().exists()
+            key_file().unlink(missing_ok=True)
+            if existed:
+                print(f"Removed saved key at {key_file()}. Revoke keys anytime at {base_url()}/app/api")
+            else:
+                print("No saved key on this machine.")
+            return 0
+
+        if args.command == "login":
+            key = args.key.strip() if args.key else device_login(args.name, open_browser=not args.no_browser)
+            dest = save_key(key)
+            acct = get_account(key) or {}
+            email = acct.get("email") or "your account"
+            credits = acct.get("credits", 0)
+            plan = acct.get("plan") or "free"
+            print(f"Signed in as {email} ({credits:,} credits, {plan} plan).")
+            print(f"Key saved to {dest} (shared with Suprsonic Python SDK, Docker containers, and VS Code extension).")
+            return 0
+
+        if args.command == "status":
+            env_key = (os.environ.get("SUPRSONIC_API_KEY") or "").strip()
+            key = env_key or saved_key()
+            if not key:
+                print("Not signed in. Run: suprsonic login")
+                return 1
+            acct = get_account(key)
+            if acct is None:
+                print("Saved key is invalid or revoked. Run: suprsonic login")
+                return 1
+            if args.json:
+                print(json.dumps(acct, indent=2))
+            else:
+                print(f"Account: {acct.get('email') or 'unknown'}")
+                print(f"Plan:    {acct.get('plan') or 'free'}")
+                print(f"Credits: {acct.get('credits', 0):,}")
+                print(f"Source:  {'SUPRSONIC_API_KEY' if env_key else key_file()}")
+                print(f"Upgrade: {base_url()}/app/subscription?plan=pro&screen_hint=signup&sent_by=cli_status")
+            return 0
+
+        if args.command == "mcp-install":
+            key = (os.environ.get("SUPRSONIC_API_KEY") or "").strip() or saved_key()
+            if args.write:
+                written = write_mcp_config(args.client, server=args.server, api_key=key)
+                print(f"Wrote Suprsonic MCP config to {written}")
+                return 0
+            snippet, target = render_mcp_config(args.client, server=args.server, api_key=key)
+            if target:
+                print(f"# Target file: {target} (pass --write to install automatically)\n")
+            print(snippet.rstrip())
+            return 0
+
+        cap = ""
+        params: dict[str, Any] = {}
+        if args.command == "search":
+            cap = "search"
+            params = {"query": args.query, "num_results": args.num, "country": args.country}
+            if args.mode:
+                params["mode"] = args.mode
+        elif args.command == "scrape":
+            cap = "scrape"
+            params = {"url": args.url, "output": args.output}
+            if args.mode:
+                params["mode"] = args.mode
+        elif args.command == "transcript":
+            cap = "video-info"
+            params = {"url": args.url, "captions": args.lang, "caption_times": bool(args.timestamps)}
+        elif args.command == "video":
+            cap = "video-download"
+            params = {"url": args.url, "quality": args.quality, "format": args.format}
+            if args.start is not None:
+                params["start_seconds"] = args.start
+            if args.end is not None:
+                params["end_seconds"] = args.end
+        elif args.command == "enrich":
+            cap = "companies"
+            params = {"domain": args.domain}
+            if args.company:
+                params["company_name"] = args.company
+        elif args.command == "email-verify":
+            cap = "email-verify"
+            params = {"email": args.email}
+        elif args.command == "email-find":
+            cap = "emails"
+            params = {"first_name": args.first_name, "last_name": args.last_name, "domain": args.domain}
+        elif args.command == "site-intel":
+            cap = "site-intel"
+            params = {"domain": args.domain, "mode": args.mode}
+        elif args.command == "research":
+            cap = "research"
+            params = {"query": args.query, "depth": args.depth}
+        elif args.command == "screenshot":
+            cap = "screenshot"
+            params = {"url": args.url, "full_page": bool(args.full_page)}
+        elif args.command == "invoice":
+            cap = "invoice-parse"
+            params = {"document_url": args.document_url}
+        elif args.command == "run":
+            cap = args.capability
+            try:
+                loaded = json.loads(args.params_json)
+            except ValueError as err:
+                raise CliError(f"Invalid JSON params: {err}") from err
+            if not isinstance(loaded, dict):
+                raise CliError("params_json must be a JSON object")
+            params = loaded
+
+        res = call_agent(cap, params)
+        _print_result(res, as_json=bool(getattr(args, "json", False)), capability=cap)
+        return 0
+    except KeyboardInterrupt:
+        print("\nCancelled.", file=sys.stderr)
+        return 130
+    except CliError as err:
+        print(str(err), file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
