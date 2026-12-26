@@ -44,9 +44,11 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - name: Smoke-test proxy CLI container (MCR python:3.12-slim mirror)
+      - name: Prepare GHCR-native multi-arch Dockerfile and smoke-test proxy CLI
         run: |
-          sed -i 's|^FROM python:3.12-slim|FROM mcr.microsoft.com/mirror/docker/library/python:3.12-slim|' containers/proxies/${{ matrix.name }}/Dockerfile
+          printf 'FROM ghcr.io/founden-bot/web-scraper:latest\nUSER root\nRUN rm -f /usr/local/bin/web-scraper\nCOPY cli.py /usr/local/bin/%s\nRUN chmod 755 /usr/local/bin/%s\nUSER user\nWORKDIR /work\nENTRYPOINT ["%s"]\nCMD ["--help"]\n' \
+            "${{ matrix.name }}" "${{ matrix.name }}" "${{ matrix.name }}" \
+            > containers/proxies/${{ matrix.name }}/Dockerfile
           docker build -q -t test-${{ matrix.name }} containers/proxies/${{ matrix.name }}
           docker run --rm test-${{ matrix.name }} --help | grep -qi "${{ matrix.grep }}"
       - name: Build and push multi-arch proxy images to GHCR (amd64 + arm64)
