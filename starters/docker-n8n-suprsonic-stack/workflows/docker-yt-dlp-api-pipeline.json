@@ -1,0 +1,92 @@
+{
+  "name": "Self-Hosted Docker yt-dlp-api + Suprsonic Cloud-Safe Video Pipeline",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "docker-video-download",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-video-in",
+      "name": "Webhook (Video URL)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.YT_DLP_API_URL || 'http://yt-dlp-api:8000' }}/download",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ url: $json.body.url || 'https://www.youtube.com/watch?v=jNQXAC9IVRw', format: $json.body.format || 'mp4', quality: $json.body.quality || '720' }) }}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "id": "docker-ytdlp-call",
+      "name": "Docker yt-dlp-api (Suprsonic Fallback)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "webhook-video-out",
+      "name": "Return Download Result",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (Video URL)": {
+      "main": [
+        [
+          {
+            "node": "Docker yt-dlp-api (Suprsonic Fallback)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Docker yt-dlp-api (Suprsonic Fallback)": {
+      "main": [
+        [
+          {
+            "node": "Return Download Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
