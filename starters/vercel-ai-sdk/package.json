@@ -1,0 +1,13 @@
+{
+  "name": "suprsonic-vercel-ai-sdk-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node agent.mjs"
+  },
+  "dependencies": {
+    "ai": "^5.0.0",
+    "suprsonic-ai-sdk": "^0.1.8"
+  }
+}
