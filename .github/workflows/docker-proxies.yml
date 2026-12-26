@@ -44,16 +44,12 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ github.token }}
-      - uses: docker/login-action@v3
-        with:
-          username: suprsonicai
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - name: Use AWS Public ECR mirror for python base image and smoke-test CLI
+      - name: Smoke-test proxy CLI container (MCR python:3.12-slim mirror)
         run: |
-          sed -i 's|^FROM python:3.12-slim|FROM public.ecr.aws/docker/library/python:3.12-slim|' containers/proxies/${{ matrix.name }}/Dockerfile
+          sed -i 's|^FROM python:3.12-slim|FROM mcr.microsoft.com/mirror/docker/library/python:3.12-slim|' containers/proxies/${{ matrix.name }}/Dockerfile
           docker build -q -t test-${{ matrix.name }} containers/proxies/${{ matrix.name }}
           docker run --rm test-${{ matrix.name }} --help | grep -qi "${{ matrix.grep }}"
-      - name: Build and push multi-arch proxy images (amd64 + arm64)
+      - name: Build and push multi-arch proxy images to GHCR (amd64 + arm64)
         run: >
           docker buildx build --push --platform linux/amd64,linux/arm64
           --label org.opencontainers.image.source=https://github.com/founden-bot/suprsonic-mcp-cookbook
@@ -61,6 +57,4 @@ jobs:
           --label org.opencontainers.image.licenses=MIT
           -t ghcr.io/founden-bot/${{ matrix.name }}:latest
           -t ghcr.io/founden-bot/${{ matrix.name }}:0.1.0
-          -t docker.io/suprsonicai/${{ matrix.name }}:latest
-          -t docker.io/suprsonicai/${{ matrix.name }}:0.1.0
           containers/proxies/${{ matrix.name }}
