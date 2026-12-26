@@ -84,3 +84,10 @@ Test every capability interactively in the browser or drop straight into Claude 
 - **17 Ready-to-Use Agent Skills (Claude Code / Cursor / Codex):** [github.com/founden-bot/suprsonic-skills](https://github.com/founden-bot/suprsonic-skills)
 - **12 Importable n8n Workflow Templates & Verified Node (`n8n-nodes-suprsonic`):** [github.com/founden-bot/n8n-suprsonic-workflows](https://github.com/founden-bot/n8n-suprsonic-workflows) · [suprsonic.ai/integrations/n8n](https://suprsonic.ai/integrations/n8n)
 - **20+ Interactive Hugging Face Spaces:** [huggingface.co/suprsonic](https://huggingface.co/suprsonic)
+
+## Interactive API Playground, Focused MCP Servers & Pricing
+
+- **Zero-login Interactive API Playground:** Test live Google SERP/Maps, URL-to-Markdown scraping, company enrichment, tech stack intel, email verification, and YouTube transcripts with copyable cURL/TypeScript/Python/MCP snippets at [suprsonic.ai/playground](https://suprsonic.ai/playground) ([Markdown](https://suprsonic.ai/playground.md)).
+- **5 Hosted Streamable HTTP MCP Servers (Official MCP Registry):** Full 28-tool `https://suprsonic.ai/v1/mcp`, plus focused low-token endpoints `/v1/mcp/web`, `/v1/mcp/enrich`, `/v1/mcp/voice`, and `/v1/mcp/video`.
+- **Concise Capability & Pricing Brief:** [Claude Developers Brief](https://suprsonic.ai/briefs/claude) ([Markdown](https://suprsonic.ai/briefs/claude.md)) | All briefs: [Claude](https://suprsonic.ai/briefs/claude), [Perplexity](https://suprsonic.ai/briefs/perplexity), [Gemini](https://suprsonic.ai/briefs/gemini), [Apify](https://suprsonic.ai/briefs/apify).
+- **Self-serve Stripe Pricing (never expires, $0 failed calls):** 25 free credits (no card), Free 7-day Pro trial (300 credits, $0 today, then $29/mo), one-time packs ($9 Starter, $29 Dev, $50 Builder, $99 Pro, $250 Growth), **$290 Pro Annual Pass** (24,000 non-expiring credits, save $58), and $1-$10/1k prepaid dollar balances ([Plans](https://suprsonic.ai/plans)).
