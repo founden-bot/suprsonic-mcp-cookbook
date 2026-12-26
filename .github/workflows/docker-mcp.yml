@@ -49,6 +49,7 @@ jobs:
           --label org.opencontainers.image.source=https://github.com/founden-bot/suprsonic-mcp-cookbook
           --label "org.opencontainers.image.description=Suprsonic MCP server: 28 unified AI agent tools (search, scrape, Maps, enrichment, email verify, video download, transcripts, voice) on one API key"
           --label org.opencontainers.image.licenses=MIT
+          --label io.modelcontextprotocol.server.name=ai.suprsonic/mcp
           -t $GHCR_IMAGE:latest -t $GHCR_IMAGE:$VERSION
           -t $HUB_IMAGE:latest -t $HUB_IMAGE:$VERSION
           starters/docker-mcp-server
