@@ -1,0 +1,41 @@
+# Production self-hosted automation stack: n8n + Suprsonic yt-dlp-api + Suprsonic 28-tool MCP HTTP server.
+# Free key (25 credits, no card, Docker snippet prefilled):
+#   https://suprsonic.ai/get-api-key?starter=video_download&lang=docker&utm_source=cookbook&utm_medium=docker_n8n_stack
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:latest
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    environment:
+      - SUPRSONIC_API_KEY=${SUPRSONIC_API_KEY}
+      - YT_DLP_API_URL=http://yt-dlp-api:8000
+      - SUPRSONIC_MCP_URL=http://mcp-server:3100/mcp
+      - N8N_COMMUNITY_PACKAGES_ENABLED=true
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./workflows:/workflows:ro
+    depends_on:
+      - yt-dlp-api
+      - mcp-server
+
+  yt-dlp-api:
+    image: suprsonicai/yt-dlp-api:latest
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - SUPRSONIC_API_KEY=${SUPRSONIC_API_KEY}
+      - MAX_CREDITS_PER_DAY=${MAX_CREDITS_PER_DAY:-300}
+
+  mcp-server:
+    image: suprsonicai/mcp-server:latest
+    restart: unless-stopped
+    command: ["--http", "--port", "3100"]
+    ports:
+      - "3100:3100"
+    environment:
+      - SUPRSONIC_API_KEY=${SUPRSONIC_API_KEY}
+
+volumes:
+  n8n_data:
