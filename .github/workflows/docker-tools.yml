@@ -1,4 +1,4 @@
-name: Docker Tool Containers (10 Multi-Arch CLIs)
+name: Docker Tool Containers (16 Multi-Arch CLIs)
 
 on:
   push:
@@ -47,6 +47,24 @@ jobs:
           - name: text-to-speech
             desc: "Cloud Text-to-Speech (TTS) CLI with Deepgram Aura + ElevenLabs automatic failover (zero GPU)"
             grep: "Text-to-Speech"
+          - name: deep-research
+            desc: "Cited multi-source AI deep research CLI to Markdown/JSON (replaces Perplexity Sonar & Tavily Research)"
+            grep: "research"
+          - name: email-finder
+            desc: "B2B verified work email finder CLI by name and company domain ($40/1k volume, replaces Hunter & Apollo)"
+            grep: "email"
+          - name: background-remover
+            desc: "Zero-GPU cloud AI image background remover CLI to transparent PNG/WebP (replaces 2GB rembg/PyTorch)"
+            grep: "background"
+          - name: subtitle-generator
+            desc: "Zero-GPU cloud SRT & WebVTT subtitle generator CLI for audio, video & YouTube URLs (replaces Whisper)"
+            grep: "subtitle"
+          - name: tech-stack-detector
+            desc: "Website tech stack, WHOIS, DNS & security headers detector CLI ($2/1k volume, replaces Wappalyzer/BuiltWith)"
+            grep: "tech stack"
+          - name: code-sandbox
+            desc: "Instant cloud Python, JavaScript & Bash sandboxed code execution CLI for AI agents (zero local setup)"
+            grep: "sandbox"
     steps:
       - uses: actions/checkout@v5
       - uses: docker/setup-qemu-action@v3
