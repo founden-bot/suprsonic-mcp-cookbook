@@ -1,0 +1,79 @@
+name: Docker Focused MCP Server Images (4 Multi-Arch OCI Servers)
+
+on:
+  push:
+    branches: [main]
+    paths: ["containers/mcp-bridge/**", ".github/workflows/docker-mcp-focused.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - image: video-mcp-server
+            slug: video
+            mcp_name: ai.suprsonic/video-download-transcript
+            mcp_url: https://suprsonic.ai/v1/mcp/video
+            expected_tool: video-watch
+            desc: "Suprsonic Video Download, Transcript, Watch & Ad Breakdown MCP Server (6 tools, stdio OCI container)"
+          - image: web-mcp-server
+            slug: web
+            mcp_name: ai.suprsonic/web-search-scrape
+            mcp_url: https://suprsonic.ai/v1/mcp/web
+            expected_tool: scrape
+            desc: "Suprsonic Web Search, Anti-Bot Scrape, Screenshot & Research MCP Server (6 tools, stdio OCI container)"
+          - image: enrichment-mcp-server
+            slug: enrich
+            mcp_name: ai.suprsonic/b2b-email-enrichment
+            mcp_url: https://suprsonic.ai/v1/mcp/enrich
+            expected_tool: email-verify
+            desc: "Suprsonic B2B Company Enrichment, Work Email Finder & Verification MCP Server (7 tools, stdio OCI container)"
+          - image: voice-mcp-server
+            slug: voice
+            mcp_name: ai.suprsonic/voice-tts-stt
+            mcp_url: https://suprsonic.ai/v1/mcp/voice
+            expected_tool: tts
+            desc: "Suprsonic Voice TTS, Speech-to-Text, Sound Effects & Subtitle MCP Server (5 tools, stdio OCI container)"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/login-action@v3
+        with:
+          username: suprsonicai
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and live smoke-test MCP stdio initialize + tools/list
+        run: |
+          docker build -q             --build-arg MCP_URL=${{ matrix.mcp_url }}             --build-arg MCP_SLUG=${{ matrix.slug }}             -t test-${{ matrix.image }}             containers/mcp-bridge
+          RESP=$(printf '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"ci","version":"1"}}}
+{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}
+' | docker run --rm -i test-${{ matrix.image }})
+          echo "$RESP" | head -c 400
+          echo "$RESP" | grep -q '"serverInfo"'
+          echo "$RESP" | grep -q '"${{ matrix.expected_tool }}"'
+      - name: Build and push multi-arch OCI MCP images (amd64 + arm64)
+        run: >
+          docker buildx build --push --platform linux/amd64,linux/arm64
+          --build-arg MCP_URL=${{ matrix.mcp_url }}
+          --build-arg MCP_SLUG=${{ matrix.slug }}
+          --label org.opencontainers.image.source=https://github.com/founden-bot/suprsonic-mcp-cookbook
+          --label "org.opencontainers.image.description=${{ matrix.desc }}"
+          --label org.opencontainers.image.licenses=MIT
+          --label io.modelcontextprotocol.server.name=${{ matrix.mcp_name }}
+          -t ghcr.io/founden-bot/${{ matrix.image }}:latest
+          -t ghcr.io/founden-bot/${{ matrix.image }}:0.3.9
+          -t docker.io/suprsonicai/${{ matrix.image }}:latest
+          -t docker.io/suprsonicai/${{ matrix.image }}:0.3.9
+          containers/mcp-bridge
