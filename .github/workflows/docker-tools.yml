@@ -1,4 +1,4 @@
-name: Docker Tool Containers (6 Multi-Arch CLIs)
+name: Docker Tool Containers (10 Multi-Arch CLIs)
 
 on:
   push:
@@ -35,6 +35,18 @@ jobs:
           - name: invoice-parser
             desc: "Structured JSON invoice, receipt and webpage extractor CLI powered by Suprsonic"
             grep: "invoice"
+          - name: serp-api
+            desc: "Google Search, News, Scholar and Shopping SERP API CLI ($2/1k volume, replaces SerpAPI/Serper/Tavily)"
+            grep: "SERP"
+          - name: company-enrichment
+            desc: "B2B company domain enrichment and verified work email finder CLI (replaces Clearbit/Apollo/PDL)"
+            grep: "enrichment"
+          - name: apify-proxy
+            desc: "1-line drop-in Apify Actor runner CLI for Google Search, Google Maps/Places and Website Content Crawler"
+            grep: "Apify"
+          - name: text-to-speech
+            desc: "Cloud Text-to-Speech (TTS) CLI with Deepgram Aura + ElevenLabs automatic failover (zero GPU)"
+            grep: "Text-to-Speech"
     steps:
       - uses: actions/checkout@v5
       - uses: docker/setup-qemu-action@v3
