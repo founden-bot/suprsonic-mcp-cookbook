@@ -1,0 +1,259 @@
+app:
+  name: "Sales Call Recording to CRM Notes and a Follow-up Email"
+  mode: "workflow"
+  icon: "🎧"
+  icon_type: "emoji"
+  icon_background: "#DCFCE7"
+  description: "Transcribes a sales or discovery call from a recording link (an MP3, MP4 or WAV file, or a YouTube link) with who spoke when, then AI writes CRM-ready notes (needs, objections, budget, decision makers, next steps) and a follow-up email draft. Runs on the Suprsonic plugin: 3 credits a recording."
+  use_icon_as_answer_icon: false
+dependencies:
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+      version: null
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea"
+      version: null
+kind: "app"
+version: "0.3.0"
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: "e1"
+        source: "start"
+        sourceHandle: "source"
+        target: "transcribe"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "start"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e2"
+        source: "transcribe"
+        sourceHandle: "source"
+        target: "turns"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "code"
+          isInIteration: false
+      - id: "e3"
+        source: "turns"
+        sourceHandle: "source"
+        target: "notes"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "code"
+          targetType: "llm"
+          isInIteration: false
+      - id: "e4"
+        source: "notes"
+        sourceHandle: "source"
+        target: "end"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "llm"
+          targetType: "end"
+          isInIteration: false
+    nodes:
+      - id: "start"
+        type: "custom"
+        position:
+          x: 30
+          y: 250
+        data:
+          type: "start"
+          title: "Start"
+          desc: "The recording, and what you sell"
+          variables:
+            - variable: "recording_url"
+              label: "Recording link (MP3, MP4, WAV or a YouTube link)"
+              type: "text-input"
+              required: true
+              max_length: 1000
+              options: []
+            - variable: "your_product"
+              label: "What you sell (one or two sentences)"
+              type: "paragraph"
+              required: true
+              max_length: 600
+              options: []
+      - id: "transcribe"
+        type: "custom"
+        position:
+          x: 330
+          y: 250
+        data:
+          type: "tool"
+          title: "Transcribe the call"
+          desc: "Transcript with speakers and times"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "transcribe_audio"
+          tool_label: "Transcribe audio or a video link"
+          tool_description: "The transcript of an audio file or a YouTube link, with timestamps and speakers."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            audio_url: ""
+            language: ""
+            speaker_labels: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "URL to an audio or video file, or a YouTube video link."
+              label:
+                en_US: "Audio or video URL"
+              llm_description: "URL to an audio or video file, or a YouTube video link."
+              max: null
+              min: null
+              name: "audio_url"
+              options: []
+              placeholder:
+                en_US: "e.g. https://example.com/meeting.mp3"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "en"
+              form: "llm"
+              human_description:
+                en_US: "Language code."
+              label:
+                en_US: "Language"
+              llm_description: "Language code."
+              max: null
+              min: null
+              name: "language"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: true
+              form: "llm"
+              human_description:
+                en_US: "Enable speaker diarization."
+              label:
+                en_US: "Speaker labels"
+              llm_description: "Enable speaker diarization."
+              max: null
+              min: null
+              name: "speaker_labels"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "boolean"
+          tool_parameters:
+            audio_url:
+              type: "mixed"
+              value: "{{#start.recording_url#}}"
+            speaker_labels:
+              type: "constant"
+              value: true
+      - id: "turns"
+        type: "custom"
+        position:
+          x: 630
+          y: 250
+        data:
+          type: "code"
+          title: "Lay out who said what"
+          desc: "One line per turn, with its time"
+          code_language: "python3"
+          code: "def main(result: list) -> dict:\n    data = result[0] if result and isinstance(result[0], dict) else {}\n    turns = [u for u in data.get(\"utterances\") or [] if isinstance(u, dict) and u.get(\"text\")]\n    if not turns:\n        return {\"transcript\": data.get(\"transcript\") or \"The recording has no speech.\",\n                \"minutes\": round((data.get(\"duration_seconds\") or 0) / 60, 1)}\n    lines, last = [], None\n    for u in turns:\n        who = f\"Speaker {u.get('speaker', '?')}\"\n        stamp = f\"{int(u.get('start') or 0) // 60:02d}:{int(u.get('start') or 0) % 60:02d}\"\n        if who == last:\n            lines[-1] += \" \" + u[\"text\"].strip()\n        else:\n            lines.append(f\"[{stamp}] {who}: {u['text'].strip()}\")\n            last = who\n    return {\"transcript\": \"\\n\".join(lines), \"minutes\": round((data.get(\"duration_seconds\") or 0) / 60, 1)}\n"
+          variables:
+            - variable: "result"
+              value_selector:
+                - "transcribe"
+                - "json"
+          outputs:
+            transcript:
+              type: "string"
+              children: null
+            minutes:
+              type: "number"
+              children: null
+      - id: "notes"
+        type: "custom"
+        position:
+          x: 930
+          y: 250
+        data:
+          type: "llm"
+          title: "Write CRM notes and the follow-up"
+          desc: "Notes and an email draft"
+          model:
+            provider: "langgenius/openai/openai"
+            name: "gpt-5-mini"
+            mode: "chat"
+            completion_params: {}
+          prompt_template:
+            - role: "system"
+              text: "You are a sales operations assistant. Use only what was said on the call. Quote the buyer's own words for needs and objections, and write unknown where the call did not say."
+            - role: "user"
+              text: "What we sell: {{#start.your_product#}}\nCall length: {{#turns.minutes#}} minutes\n\nTranscript:\n{{#turns.transcript#}}\n\nReturn markdown with: Summary (three sentences), Needs and pains (quoted), Objections (quoted, with how they were answered), Budget and timeline, Decision makers, Next steps (owner and date), Deal stage, and a Follow-up email draft (subject and body, under 150 words, recapping what they said and the agreed next step)."
+          context:
+            enabled: false
+            variable_selector: []
+          vision:
+            enabled: false
+      - id: "end"
+        type: "custom"
+        position:
+          x: 1230
+          y: 250
+        data:
+          type: "end"
+          title: "End"
+          outputs:
+            - variable: "crm_notes"
+              value_selector:
+                - "notes"
+                - "text"
+            - variable: "transcript"
+              value_selector:
+                - "turns"
+                - "transcript"
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8

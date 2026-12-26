@@ -1,0 +1,773 @@
+app:
+  name: "Competitor Watch: This Week's News and Search Presence Brief"
+  mode: "workflow"
+  icon: "🔭"
+  icon_type: "emoji"
+  icon_background: "#FEF3C7"
+  description: "Reads a competitor's Google News coverage from the past week and how Google presents them (results, knowledge panel, questions people ask), then AI writes a one-page brief: what they announced, how they position themselves, and three moves for your team. Runs on the Suprsonic plugin: 2 credits a brief."
+  use_icon_as_answer_icon: false
+dependencies:
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+      version: null
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea"
+      version: null
+kind: "app"
+version: "0.3.0"
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: "e1"
+        source: "start"
+        sourceHandle: "source"
+        target: "news"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "start"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e2"
+        source: "news"
+        sourceHandle: "source"
+        target: "web"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e3"
+        source: "web"
+        sourceHandle: "source"
+        target: "brief"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "llm"
+          isInIteration: false
+      - id: "e4"
+        source: "brief"
+        sourceHandle: "source"
+        target: "end"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "llm"
+          targetType: "end"
+          isInIteration: false
+    nodes:
+      - id: "start"
+        type: "custom"
+        position:
+          x: 30
+          y: 250
+        data:
+          type: "start"
+          title: "Start"
+          desc: "Who to watch, and who you are"
+          variables:
+            - variable: "competitor"
+              label: "Competitor (name or website)"
+              type: "text-input"
+              required: true
+              max_length: 150
+              options: []
+            - variable: "your_company"
+              label: "What your company does (one or two sentences)"
+              type: "paragraph"
+              required: true
+              max_length: 600
+              options: []
+      - id: "news"
+        type: "custom"
+        position:
+          x: 330
+          y: 250
+        data:
+          type: "tool"
+          title: "This week's news"
+          desc: "Google News, past week"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "web_search"
+          tool_label: "Web search"
+          tool_description: "Google results (web, News, Scholar, Shopping, Maps places and reviews) or a written answer with its sources."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            query: ""
+            num_results: ""
+            country: ""
+            page: ""
+            language: ""
+            location: ""
+            freshness: ""
+            vertical: ""
+            ll: ""
+            sort_by: ""
+            page_token: ""
+            mode: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+              label:
+                en_US: "Query"
+              llm_description: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+              max: null
+              min: null
+              name: "query"
+              options: []
+              placeholder:
+                en_US: "e.g. latest AI funding rounds 2026"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: 10
+              form: "llm"
+              human_description:
+                en_US: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+              label:
+                en_US: "Number of results"
+              llm_description: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+              max: null
+              min: null
+              name: "num_results"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "number"
+            - auto_generate: null
+              default: "us"
+              form: "llm"
+              human_description:
+                en_US: "ISO country code of the Google results (serp and deep modes)."
+              label:
+                en_US: "Country"
+              llm_description: "ISO country code of the Google results (serp and deep modes)."
+              max: null
+              min: null
+              name: "country"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: 1
+              form: "llm"
+              human_description:
+                en_US: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+              label:
+                en_US: "Page"
+              llm_description: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+              max: null
+              min: null
+              name: "page"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "number"
+            - auto_generate: null
+              default: "en"
+              form: "llm"
+              human_description:
+                en_US: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+              label:
+                en_US: "Language"
+              llm_description: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+              max: null
+              min: null
+              name: "language"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+              label:
+                en_US: "Location"
+              llm_description: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+              max: null
+              min: null
+              name: "location"
+              options: []
+              placeholder:
+                en_US: "e.g. Austin, Texas, United States"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "any"
+              form: "llm"
+              human_description:
+                en_US: "Only sources from this window, in every mode."
+              label:
+                en_US: "Freshness"
+              llm_description: "Only sources from this window, in every mode."
+              max: null
+              min: null
+              name: "freshness"
+              options:
+                - label:
+                    en_US: "Any time"
+                  value: "any"
+                - label:
+                    en_US: "Past 24 hours"
+                  value: "day"
+                - label:
+                    en_US: "Past week"
+                  value: "week"
+                - label:
+                    en_US: "Past month"
+                  value: "month"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: "web"
+              form: "llm"
+              human_description:
+                en_US: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+              label:
+                en_US: "Vertical"
+              llm_description: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+              max: null
+              min: null
+              name: "vertical"
+              options:
+                - label:
+                    en_US: "Web"
+                  value: "web"
+                - label:
+                    en_US: "News"
+                  value: "news"
+                - label:
+                    en_US: "Scholar"
+                  value: "scholar"
+                - label:
+                    en_US: "Shopping"
+                  value: "shopping"
+                - label:
+                    en_US: "Maps places"
+                  value: "maps"
+                - label:
+                    en_US: "Place reviews"
+                  value: "reviews"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+              label:
+                en_US: "Map centre (ll)"
+              llm_description: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+              max: null
+              min: null
+              name: "ll"
+              options: []
+              placeholder:
+                en_US: "e.g. @30.2672,-97.7431,14z"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "most_relevant"
+              form: "llm"
+              human_description:
+                en_US: "Vertical reviews: the order reviews come in."
+              label:
+                en_US: "Sort by"
+              llm_description: "Vertical reviews: the order reviews come in."
+              max: null
+              min: null
+              name: "sort_by"
+              options:
+                - label:
+                    en_US: "Most relevant"
+                  value: "most_relevant"
+                - label:
+                    en_US: "Newest"
+                  value: "newest"
+                - label:
+                    en_US: "Highest rating"
+                  value: "highest_rating"
+                - label:
+                    en_US: "Lowest rating"
+                  value: "lowest_rating"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+              label:
+                en_US: "Page token"
+              llm_description: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+              max: null
+              min: null
+              name: "page_token"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+              label:
+                en_US: "Mode"
+              llm_description: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+              max: null
+              min: null
+              name: "mode"
+              options:
+                - label:
+                    en_US: "SERP"
+                  value: "serp"
+                - label:
+                    en_US: "AI"
+                  value: "ai"
+                - label:
+                    en_US: "Deep"
+                  value: "deep"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+          tool_parameters:
+            query:
+              type: "mixed"
+              value: "{{#start.competitor#}}"
+            vertical:
+              type: "constant"
+              value: "news"
+            freshness:
+              type: "constant"
+              value: "week"
+            mode:
+              type: "constant"
+              value: "serp"
+      - id: "web"
+        type: "custom"
+        position:
+          x: 630
+          y: 250
+        data:
+          type: "tool"
+          title: "Google results"
+          desc: "Results, knowledge panel and questions people ask"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "web_search"
+          tool_label: "Web search"
+          tool_description: "Google results (web, News, Scholar, Shopping, Maps places and reviews) or a written answer with its sources."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            query: ""
+            num_results: ""
+            country: ""
+            page: ""
+            language: ""
+            location: ""
+            freshness: ""
+            vertical: ""
+            ll: ""
+            sort_by: ""
+            page_token: ""
+            mode: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+              label:
+                en_US: "Query"
+              llm_description: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+              max: null
+              min: null
+              name: "query"
+              options: []
+              placeholder:
+                en_US: "e.g. latest AI funding rounds 2026"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: 10
+              form: "llm"
+              human_description:
+                en_US: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+              label:
+                en_US: "Number of results"
+              llm_description: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+              max: null
+              min: null
+              name: "num_results"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "number"
+            - auto_generate: null
+              default: "us"
+              form: "llm"
+              human_description:
+                en_US: "ISO country code of the Google results (serp and deep modes)."
+              label:
+                en_US: "Country"
+              llm_description: "ISO country code of the Google results (serp and deep modes)."
+              max: null
+              min: null
+              name: "country"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: 1
+              form: "llm"
+              human_description:
+                en_US: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+              label:
+                en_US: "Page"
+              llm_description: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+              max: null
+              min: null
+              name: "page"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "number"
+            - auto_generate: null
+              default: "en"
+              form: "llm"
+              human_description:
+                en_US: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+              label:
+                en_US: "Language"
+              llm_description: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+              max: null
+              min: null
+              name: "language"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+              label:
+                en_US: "Location"
+              llm_description: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+              max: null
+              min: null
+              name: "location"
+              options: []
+              placeholder:
+                en_US: "e.g. Austin, Texas, United States"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "any"
+              form: "llm"
+              human_description:
+                en_US: "Only sources from this window, in every mode."
+              label:
+                en_US: "Freshness"
+              llm_description: "Only sources from this window, in every mode."
+              max: null
+              min: null
+              name: "freshness"
+              options:
+                - label:
+                    en_US: "Any time"
+                  value: "any"
+                - label:
+                    en_US: "Past 24 hours"
+                  value: "day"
+                - label:
+                    en_US: "Past week"
+                  value: "week"
+                - label:
+                    en_US: "Past month"
+                  value: "month"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: "web"
+              form: "llm"
+              human_description:
+                en_US: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+              label:
+                en_US: "Vertical"
+              llm_description: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+              max: null
+              min: null
+              name: "vertical"
+              options:
+                - label:
+                    en_US: "Web"
+                  value: "web"
+                - label:
+                    en_US: "News"
+                  value: "news"
+                - label:
+                    en_US: "Scholar"
+                  value: "scholar"
+                - label:
+                    en_US: "Shopping"
+                  value: "shopping"
+                - label:
+                    en_US: "Maps places"
+                  value: "maps"
+                - label:
+                    en_US: "Place reviews"
+                  value: "reviews"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+              label:
+                en_US: "Map centre (ll)"
+              llm_description: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+              max: null
+              min: null
+              name: "ll"
+              options: []
+              placeholder:
+                en_US: "e.g. @30.2672,-97.7431,14z"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "most_relevant"
+              form: "llm"
+              human_description:
+                en_US: "Vertical reviews: the order reviews come in."
+              label:
+                en_US: "Sort by"
+              llm_description: "Vertical reviews: the order reviews come in."
+              max: null
+              min: null
+              name: "sort_by"
+              options:
+                - label:
+                    en_US: "Most relevant"
+                  value: "most_relevant"
+                - label:
+                    en_US: "Newest"
+                  value: "newest"
+                - label:
+                    en_US: "Highest rating"
+                  value: "highest_rating"
+                - label:
+                    en_US: "Lowest rating"
+                  value: "lowest_rating"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+              label:
+                en_US: "Page token"
+              llm_description: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+              max: null
+              min: null
+              name: "page_token"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+              label:
+                en_US: "Mode"
+              llm_description: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+              max: null
+              min: null
+              name: "mode"
+              options:
+                - label:
+                    en_US: "SERP"
+                  value: "serp"
+                - label:
+                    en_US: "AI"
+                  value: "ai"
+                - label:
+                    en_US: "Deep"
+                  value: "deep"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+          tool_parameters:
+            query:
+              type: "mixed"
+              value: "{{#start.competitor#}}"
+            mode:
+              type: "constant"
+              value: "serp"
+      - id: "brief"
+        type: "custom"
+        position:
+          x: 930
+          y: 250
+        data:
+          type: "llm"
+          title: "Write the brief"
+          desc: "One page for the team"
+          model:
+            provider: "langgenius/openai/openai"
+            name: "gpt-5-mini"
+            mode: "chat"
+            completion_params: {}
+          prompt_template:
+            - role: "system"
+              text: "You are a competitive intelligence analyst. Use only the search results given, cite each claim with its link, and say plainly when the results show nothing on a point."
+            - role: "user"
+              text: "Competitor: {{#start.competitor#}}\nOur company: {{#start.your_company#}}\n\nGoogle News, past week:\n{{#news.text#}}\n\nGoogle results:\n{{#web.text#}}\n\nWrite a brief in markdown with these sections: What they announced this week (dated, linked), How they present themselves (their own pages and Google's panel), What people ask about them, and Three moves for us (concrete, each tied to a finding)."
+          context:
+            enabled: false
+            variable_selector: []
+          vision:
+            enabled: false
+      - id: "end"
+        type: "custom"
+        position:
+          x: 1230
+          y: 250
+        data:
+          type: "end"
+          title: "End"
+          outputs:
+            - variable: "brief"
+              value_selector:
+                - "brief"
+                - "text"
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8

@@ -1,0 +1,492 @@
+app:
+  name: "Local Business Leads from Google Maps + AI Opening Lines"
+  mode: "workflow"
+  icon: "📍"
+  icon_type: "emoji"
+  icon_background: "#E0F2FE"
+  description: "Finds up to 20 local businesses on Google Maps for any business type and city (name, category, rating, reviews, website, phone, address), then AI ranks each for fit with your offer and writes a first line for outreach that cites something true about them. Runs on the Suprsonic plugin: one key, 2 credits a search."
+  use_icon_as_answer_icon: false
+dependencies:
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+      version: null
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea"
+      version: null
+kind: "app"
+version: "0.3.0"
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: "e1"
+        source: "start"
+        sourceHandle: "source"
+        target: "maps"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "start"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e2"
+        source: "maps"
+        sourceHandle: "source"
+        target: "table"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "code"
+          isInIteration: false
+      - id: "e3"
+        source: "table"
+        sourceHandle: "source"
+        target: "rank"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "code"
+          targetType: "llm"
+          isInIteration: false
+      - id: "e4"
+        source: "rank"
+        sourceHandle: "source"
+        target: "end"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "llm"
+          targetType: "end"
+          isInIteration: false
+    nodes:
+      - id: "start"
+        type: "custom"
+        position:
+          x: 30
+          y: 250
+        data:
+          type: "start"
+          title: "Start"
+          desc: "What to find, where, and what you sell"
+          variables:
+            - variable: "business_type"
+              label: "Business type (e.g. dentist, plumber, coffee shop)"
+              type: "text-input"
+              required: true
+              max_length: 100
+              options: []
+            - variable: "city"
+              label: "City (e.g. Austin, Texas)"
+              type: "text-input"
+              required: true
+              max_length: 150
+              options: []
+            - variable: "your_offer"
+              label: "What you sell to them (one sentence)"
+              type: "paragraph"
+              required: true
+              max_length: 500
+              options: []
+      - id: "maps"
+        type: "custom"
+        position:
+          x: 330
+          y: 250
+        data:
+          type: "tool"
+          title: "Find businesses on Google Maps"
+          desc: "One page of Google Maps places (20)"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "web_search"
+          tool_label: "Web search"
+          tool_description: "Google results (web, News, Scholar, Shopping, Maps places and reviews) or a written answer with its sources."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            query: ""
+            num_results: ""
+            country: ""
+            page: ""
+            language: ""
+            location: ""
+            freshness: ""
+            vertical: ""
+            ll: ""
+            sort_by: ""
+            page_token: ""
+            mode: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+              label:
+                en_US: "Query"
+              llm_description: "The search query. For vertical reviews, the place: its place_id, data_id or cid, as a maps search returns them."
+              max: null
+              min: null
+              name: "query"
+              options: []
+              placeholder:
+                en_US: "e.g. latest AI funding rounds 2026"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: 10
+              form: "llm"
+              human_description:
+                en_US: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+              label:
+                en_US: "Number of results"
+              llm_description: "Maximum number of organic results (serp and deep modes), up to 10: Google serves ten to a page, so read further results with page. For vertical shopping, up to the page's 40 or so products. Maps and reviews return their whole page of 20."
+              max: null
+              min: null
+              name: "num_results"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "number"
+            - auto_generate: null
+              default: "us"
+              form: "llm"
+              human_description:
+                en_US: "ISO country code of the Google results (serp and deep modes)."
+              label:
+                en_US: "Country"
+              llm_description: "ISO country code of the Google results (serp and deep modes)."
+              max: null
+              min: null
+              name: "country"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: 1
+              form: "llm"
+              human_description:
+                en_US: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+              label:
+                en_US: "Page"
+              llm_description: "Page of Google's results, ten to a page as Google serves them (serp and deep modes): 2 is results 11 to 20. For vertical maps, twenty places to a page, read past the first with ll; reviews page with page_token."
+              max: null
+              min: null
+              name: "page"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "number"
+            - auto_generate: null
+              default: "en"
+              form: "llm"
+              human_description:
+                en_US: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+              label:
+                en_US: "Language"
+              llm_description: "Language Google answers in, as its hl code such as en, de or fr (serp and deep modes)."
+              max: null
+              min: null
+              name: "language"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+              label:
+                en_US: "Location"
+              llm_description: "A city or region to lean results toward, such as Austin, Texas, United States (serp and deep modes). Google takes it as a hint: the country decides most results, so it is not a city-exact rank check."
+              max: null
+              min: null
+              name: "location"
+              options: []
+              placeholder:
+                en_US: "e.g. Austin, Texas, United States"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "any"
+              form: "llm"
+              human_description:
+                en_US: "Only sources from this window, in every mode."
+              label:
+                en_US: "Freshness"
+              llm_description: "Only sources from this window, in every mode."
+              max: null
+              min: null
+              name: "freshness"
+              options:
+                - label:
+                    en_US: "Any time"
+                  value: "any"
+                - label:
+                    en_US: "Past 24 hours"
+                  value: "day"
+                - label:
+                    en_US: "Past week"
+                  value: "week"
+                - label:
+                    en_US: "Past month"
+                  value: "month"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: "web"
+              form: "llm"
+              human_description:
+                en_US: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+              label:
+                en_US: "Vertical"
+              llm_description: "Which Google results to read (serp and deep modes): the web, the News tab, Google Scholar's papers, Google Shopping's products, Google Maps' places (serp mode, 2 credits) or one place's Google reviews (serp mode). The ai mode reads the web only."
+              max: null
+              min: null
+              name: "vertical"
+              options:
+                - label:
+                    en_US: "Web"
+                  value: "web"
+                - label:
+                    en_US: "News"
+                  value: "news"
+                - label:
+                    en_US: "Scholar"
+                  value: "scholar"
+                - label:
+                    en_US: "Shopping"
+                  value: "shopping"
+                - label:
+                    en_US: "Maps places"
+                  value: "maps"
+                - label:
+                    en_US: "Place reviews"
+                  value: "reviews"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+              label:
+                en_US: "Map centre (ll)"
+              llm_description: "Vertical maps: the map centre to search around, as Google writes it (@lat,lng,zoom). A page past the first needs one: pass the ll the first page returned."
+              max: null
+              min: null
+              name: "ll"
+              options: []
+              placeholder:
+                en_US: "e.g. @30.2672,-97.7431,14z"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "most_relevant"
+              form: "llm"
+              human_description:
+                en_US: "Vertical reviews: the order reviews come in."
+              label:
+                en_US: "Sort by"
+              llm_description: "Vertical reviews: the order reviews come in."
+              max: null
+              min: null
+              name: "sort_by"
+              options:
+                - label:
+                    en_US: "Most relevant"
+                  value: "most_relevant"
+                - label:
+                    en_US: "Newest"
+                  value: "newest"
+                - label:
+                    en_US: "Highest rating"
+                  value: "highest_rating"
+                - label:
+                    en_US: "Lowest rating"
+                  value: "lowest_rating"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+              label:
+                en_US: "Page token"
+              llm_description: "Vertical reviews: the next_page_token the page before returned, for the next 20 reviews."
+              max: null
+              min: null
+              name: "page_token"
+              options: []
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+              label:
+                en_US: "Mode"
+              llm_description: "Mode: serp (Raw Google SERP results), ai (AI-synthesized answers with citations), deep (SERP + AI synthesis combined)."
+              max: null
+              min: null
+              name: "mode"
+              options:
+                - label:
+                    en_US: "SERP"
+                  value: "serp"
+                - label:
+                    en_US: "AI"
+                  value: "ai"
+                - label:
+                    en_US: "Deep"
+                  value: "deep"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+          tool_parameters:
+            query:
+              type: "mixed"
+              value: "{{#start.business_type#}} in {{#start.city#}}"
+            vertical:
+              type: "constant"
+              value: "maps"
+            mode:
+              type: "constant"
+              value: "serp"
+      - id: "table"
+        type: "custom"
+        position:
+          x: 630
+          y: 250
+        data:
+          type: "code"
+          title: "Build lead table"
+          desc: "One row per business"
+          code_language: "python3"
+          code: "def main(result: list) -> dict:\n    data = result[0] if result and isinstance(result[0], dict) else {}\n    places = [p for p in data.get(\"organic_results\") or [] if isinstance(p, dict) and p.get(\"title\")]\n    if not places:\n        return {\"leads\": \"Google Maps returned no businesses for this search.\", \"count\": 0}\n\n    def cell(value) -> str:\n        return str(value or \"\").replace(\"|\", \"/\").replace(\"\\n\", \" \").strip()\n\n    lines = [\"| # | Business | Category | Rating (reviews) | Website | Phone | Address |\",\n             \"|---|---|---|---|---|---|---|\"]\n    for i, p in enumerate(places, 1):\n        lines.append(f\"| {i} | {cell(p.get('title'))} | {cell(p.get('type'))} | {p.get('rating') or '-'} \"\n                     f\"({p.get('rating_count') or 0}) | {cell(p.get('website')) or 'none'} | {cell(p.get('phone'))} \"\n                     f\"| {cell(p.get('address'))} |\")\n    return {\"leads\": \"\\n\".join(lines), \"count\": len(places)}\n"
+          variables:
+            - variable: "result"
+              value_selector:
+                - "maps"
+                - "json"
+          outputs:
+            leads:
+              type: "string"
+              children: null
+            count:
+              type: "number"
+              children: null
+      - id: "rank"
+        type: "custom"
+        position:
+          x: 930
+          y: 250
+        data:
+          type: "llm"
+          title: "Rank leads and write opening lines"
+          desc: "Fit and a personal first line per business"
+          model:
+            provider: "langgenius/openai/openai"
+            name: "gpt-5-mini"
+            mode: "chat"
+            completion_params: {}
+          prompt_template:
+            - role: "system"
+              text: "You are a B2B sales assistant. Use only the facts in the lead table (name, category, rating, reviews, website, phone). Never invent details about a business. Write natural, specific lines that are not pushy."
+            - role: "user"
+              text: "What we sell: {{#start.your_offer#}}\n\nBusinesses found on Google Maps:\n\n{{#table.leads#}}\n\nReturn a markdown table with the columns #, Business, Fit (High, Medium or Low), Why (one short reason from the data: no website, few reviews, a high rating ...) and Opening line (one sentence for a cold email or call that mentions something true about them and connects to what we sell). Sort by fit. If the table says no businesses were found, say so and stop."
+          context:
+            enabled: false
+            variable_selector: []
+          vision:
+            enabled: false
+      - id: "end"
+        type: "custom"
+        position:
+          x: 1230
+          y: 250
+        data:
+          type: "end"
+          title: "End"
+          outputs:
+            - variable: "ranked_leads"
+              value_selector:
+                - "rank"
+                - "text"
+            - variable: "lead_table"
+              value_selector:
+                - "table"
+                - "leads"
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8

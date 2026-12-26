@@ -1,0 +1,515 @@
+app:
+  name: "B2B Account Research: Company Data, Tech Stack & Verified Email"
+  mode: "workflow"
+  icon: "🔍"
+  icon_type: "emoji"
+  icon_background: "#DBEAFE"
+  description: "Enriches any B2B target company from its domain, audits its live website tech stack and DNS/WHOIS records, finds and verifies a decision-maker's work email, and writes a personalized account brief. Replaces Clearbit, BuiltWith, Hunter, and a separate email verifier under one Suprsonic API key."
+  use_icon_as_answer_icon: false
+dependencies:
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+      version: null
+  - current_identifier: null
+    type: "marketplace"
+    value:
+      marketplace_plugin_unique_identifier: "langgenius/openai:1.2.1@402c0004bbbf6bfbafaf348263aa57722bcc02edeef8f1948df80fa9ceb1a5ea"
+      version: null
+kind: "app"
+version: "0.3.0"
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: ""
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+  graph:
+    edges:
+      - id: "e1"
+        source: "start"
+        sourceHandle: "source"
+        target: "company"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "start"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e2"
+        source: "company"
+        sourceHandle: "source"
+        target: "intel"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e3"
+        source: "intel"
+        sourceHandle: "source"
+        target: "email"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e4"
+        source: "email"
+        sourceHandle: "source"
+        target: "verify"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "tool"
+          isInIteration: false
+      - id: "e5"
+        source: "verify"
+        sourceHandle: "source"
+        target: "brief"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "tool"
+          targetType: "llm"
+          isInIteration: false
+      - id: "e6"
+        source: "brief"
+        sourceHandle: "source"
+        target: "end"
+        targetHandle: "target"
+        type: "custom"
+        data:
+          sourceType: "llm"
+          targetType: "end"
+          isInIteration: false
+    nodes:
+      - id: "start"
+        type: "custom"
+        position:
+          x: 30
+          y: 250
+        data:
+          type: "start"
+          title: "Start"
+          desc: "Target account and decision maker"
+          variables:
+            - variable: "company_domain"
+              label: "Company domain (e.g. stripe.com)"
+              type: "text-input"
+              required: true
+              max_length: 150
+              options: []
+            - variable: "first_name"
+              label: "Contact first name"
+              type: "text-input"
+              required: true
+              max_length: 100
+              options: []
+            - variable: "last_name"
+              label: "Contact last name"
+              type: "text-input"
+              required: true
+              max_length: 100
+              options: []
+            - variable: "your_offer"
+              label: "What you sell (one or two sentences)"
+              type: "paragraph"
+              required: true
+              max_length: 500
+              options: []
+      - id: "company"
+        type: "custom"
+        position:
+          x: 330
+          y: 250
+        data:
+          type: "tool"
+          title: "Enrich company profile"
+          desc: "Industry, headcount, location, links"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "enrich_company"
+          tool_label: "Enrich a company"
+          tool_description: "A company's industry, size, headcount, location, founding year, revenue range and links, from its domain."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            domain: ""
+            company_name: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Company domain."
+              label:
+                en_US: "Domain"
+              llm_description: "Company domain."
+              max: null
+              min: null
+              name: "domain"
+              options: []
+              placeholder:
+                en_US: "e.g. stripe.com"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Optional name hint."
+              label:
+                en_US: "Company name"
+              llm_description: "Optional name hint."
+              max: null
+              min: null
+              name: "company_name"
+              options: []
+              placeholder:
+                en_US: "e.g. Stripe"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+          tool_parameters:
+            domain:
+              type: "mixed"
+              value: "{{#start.company_domain#}}"
+      - id: "intel"
+        type: "custom"
+        position:
+          x: 630
+          y: 250
+        data:
+          type: "tool"
+          title: "Audit website tech stack"
+          desc: "Technologies, hosting, DNS, WHOIS"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "website_intel"
+          tool_label: "Website tech stack and WHOIS"
+          tool_description: "A website's technology stack, WHOIS, DNS, SSL and hosting, from its domain."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            domain: ""
+            mode: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Domain to analyze (e.g. stripe.com)."
+              label:
+                en_US: "Domain"
+              llm_description: "Domain to analyze (e.g. stripe.com)."
+              max: null
+              min: null
+              name: "domain"
+              options: []
+              placeholder:
+                en_US: "e.g. stripe.com"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: "overview"
+              form: "llm"
+              human_description:
+                en_US: "Intelligence depth."
+              label:
+                en_US: "Mode"
+              llm_description: "Intelligence depth."
+              max: null
+              min: null
+              name: "mode"
+              options:
+                - label:
+                    en_US: "Overview"
+                  value: "overview"
+                - label:
+                    en_US: "WHOIS"
+                  value: "whois"
+                - label:
+                    en_US: "DNS"
+                  value: "dns"
+                - label:
+                    en_US: "Tech Stack"
+                  value: "tech-stack"
+                - label:
+                    en_US: "Security"
+                  value: "security"
+                - label:
+                    en_US: "Subdomains"
+                  value: "subdomains"
+              placeholder: null
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "select"
+          tool_parameters:
+            domain:
+              type: "mixed"
+              value: "{{#start.company_domain#}}"
+            mode:
+              type: "constant"
+              value: "overview"
+      - id: "email"
+        type: "custom"
+        position:
+          x: 930
+          y: 250
+        data:
+          type: "tool"
+          title: "Find work email"
+          desc: "Locate verified work email"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "find_work_email"
+          tool_label: "Find a work email"
+          tool_description: "A person's work email from their name and company domain, with its confidence and verification status."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            first_name: ""
+            last_name: ""
+            domain: ""
+            company: ""
+            providers: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "First name."
+              label:
+                en_US: "First name"
+              llm_description: "First name."
+              max: null
+              min: null
+              name: "first_name"
+              options: []
+              placeholder:
+                en_US: "e.g. John"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Last name."
+              label:
+                en_US: "Last name"
+              llm_description: "Last name."
+              max: null
+              min: null
+              name: "last_name"
+              options: []
+              placeholder:
+                en_US: "e.g. Doe"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Company domain."
+              label:
+                en_US: "Domain"
+              llm_description: "Company domain."
+              max: null
+              min: null
+              name: "domain"
+              options: []
+              placeholder:
+                en_US: "e.g. acme.com"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Company name (optional)."
+              label:
+                en_US: "Company"
+              llm_description: "Company name (optional)."
+              max: null
+              min: null
+              name: "company"
+              options: []
+              placeholder:
+                en_US: "e.g. Acme Corp"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Optional ordered list of providers to try (icypeas, findymail). Omit to run the default waterfall (icypeas, then findymail)."
+              label:
+                en_US: "Providers"
+              llm_description: "Optional ordered list of providers to try (icypeas, findymail). Omit to run the default waterfall (icypeas, then findymail)."
+              max: null
+              min: null
+              name: "providers"
+              options: []
+              placeholder:
+                en_US: "e.g. [\"findymail\"]"
+              precision: null
+              required: false
+              scope: null
+              template: null
+              type: "string"
+          tool_parameters:
+            first_name:
+              type: "mixed"
+              value: "{{#start.first_name#}}"
+            last_name:
+              type: "mixed"
+              value: "{{#start.last_name#}}"
+            domain:
+              type: "mixed"
+              value: "{{#start.company_domain#}}"
+      - id: "verify"
+        type: "custom"
+        position:
+          x: 1230
+          y: 250
+        data:
+          type: "tool"
+          title: "Verify email deliverability"
+          desc: "Check MX, SMTP, catch-all status"
+          provider_id: "suprsonic/suprsonic/suprsonic"
+          provider_name: "suprsonic/suprsonic/suprsonic"
+          provider_type: "builtin"
+          plugin_id: "suprsonic/suprsonic"
+          plugin_unique_identifier: "suprsonic/suprsonic:0.1.0@6734168f2b8bf6d7cb29c09fb4d1cc99697b1db3e7c1d1f45421a4c3d77f38d4"
+          tool_name: "verify_email"
+          tool_label: "Verify an email address"
+          tool_description: "Whether an address can receive mail, and whether it is disposable, free or catch-all."
+          tool_node_version: "2"
+          is_team_authorization: true
+          tool_configurations: {}
+          params:
+            email: ""
+          paramSchemas:
+            - auto_generate: null
+              default: null
+              form: "llm"
+              human_description:
+                en_US: "Email to verify."
+              label:
+                en_US: "Email"
+              llm_description: "Email to verify."
+              max: null
+              min: null
+              name: "email"
+              options: []
+              placeholder:
+                en_US: "e.g. john@example.com"
+              precision: null
+              required: true
+              scope: null
+              template: null
+              type: "string"
+          tool_parameters:
+            email:
+              type: "mixed"
+              value: "{{#email.text#}}"
+      - id: "brief"
+        type: "custom"
+        position:
+          x: 1530
+          y: 250
+        data:
+          type: "llm"
+          title: "Write account research brief"
+          desc: "Account summary and opening line"
+          model:
+            provider: "langgenius/openai/openai"
+            name: "gpt-5-mini"
+            mode: "chat"
+            completion_params: {}
+          prompt_template:
+            - role: "system"
+              text: "You are a B2B account researcher. Use only the returned company, tech stack, and email data. Never fabricate details."
+            - role: "user"
+              text: "Target domain: {{#start.company_domain#}}\nContact: {{#start.first_name#}} {{#start.last_name#}}\nOur offer: {{#start.your_offer#}}\n\nCompany profile:\n{{#company.text#}}\n\nWebsite tech stack:\n{{#intel.text#}}\n\nEmail lookup:\n{{#email.text#}}\n\nVerification:\n{{#verify.text#}}\n\nReturn markdown with: Account Snapshot, Key Technologies Detected, Email Deliverability Verdict, and Two Specific Outreach Angles tied to their stack."
+          context:
+            enabled: false
+            variable_selector: []
+          vision:
+            enabled: false
+      - id: "end"
+        type: "custom"
+        position:
+          x: 1830
+          y: 250
+        data:
+          type: "end"
+          title: "End"
+          outputs:
+            - variable: "account_brief"
+              value_selector:
+                - "brief"
+                - "text"
+            - variable: "email_lookup"
+              value_selector:
+                - "email"
+                - "text"
+            - variable: "email_verification"
+              value_selector:
+                - "verify"
+                - "text"
+    viewport:
+      x: 0
+      y: 0
+      zoom: 0.8
