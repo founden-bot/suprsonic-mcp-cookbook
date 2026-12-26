@@ -22,6 +22,8 @@
 | **Docker MCP Server (amd64/arm64)** | [`starters/docker-mcp-server/`](starters/docker-mcp-server/) | `docker pull suprsonicai/mcp-server` + Compose |
 | **Apify Actor Drop-In Migration** | [`starters/apify-migration-drop-in/`](starters/apify-migration-drop-in/) | Python & Node 20+ (Maps, SERP, Scrape, Video) |
 | **Make.com Scenario Blueprints** | [`starters/make-com-blueprints/`](starters/make-com-blueprints/) | 2 importable JSON blueprints (Ad Breakdown, Maps) |
+| **Dify Workflow DSL Templates** | [`starters/dify-workflows/`](starters/dify-workflows/) | 5 importable Dify YAML workflows (Maps, B2B, Watch, YouTube) |
+| **Cursor Rules (`.mdc`)** | [`.cursor/rules/suprsonic.mdc`](.cursor/rules/suprsonic.mdc) | Auto-teaches Cursor all 28 tools, MCP & drop-in base URLs |
 | **Vercel AI SDK v5+ & Mastra** | [`starters/vercel-ai-sdk/`](starters/vercel-ai-sdk/) | `npm install suprsonic-ai-sdk ai` |
 | **OpenAI Agents SDK** | [`starters/openai-agents-sdk/`](starters/openai-agents-sdk/) | `pip install openai-agents-suprsonic` + Hosted MCP |
 | **Google ADK (Gemini)** | [`starters/google-adk-gemini/`](starters/google-adk-gemini/) | `pip install google-adk-suprsonic google-adk` |
