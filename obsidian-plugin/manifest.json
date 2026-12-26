@@ -1,0 +1,10 @@
+{
+  "id": "suprsonic",
+  "name": "Suprsonic",
+  "version": "1.0.0",
+  "minAppVersion": "1.4.0",
+  "description": "Clip any JS webpage to clean Markdown notes, insert timestamped YouTube & TikTok transcripts, run Google SERP research, and enrich companies inside Obsidian.",
+  "author": "Suprsonic",
+  "authorUrl": "https://suprsonic.ai/obsidian",
+  "isDesktopOnly": false
+}

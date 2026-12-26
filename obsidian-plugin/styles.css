@@ -1,0 +1,18 @@
+.suprsonic-modal-input {
+  width: 100%;
+  margin: 10px 0 14px;
+}
+
+.suprsonic-modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+.suprsonic-billing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 14px;
+}
