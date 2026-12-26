@@ -1,0 +1,2 @@
+crewai>=0.100.0
+suprsonic>=0.3.9
