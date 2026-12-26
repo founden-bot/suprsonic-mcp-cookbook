@@ -1,0 +1,65 @@
+name: Docker Drop-In API Proxy Containers (6 Multi-Arch CLIs)
+
+on:
+  push:
+    branches: [main]
+    paths: ["containers/proxies/**", ".github/workflows/docker-proxies.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: firecrawl-proxy
+            desc: "1-line drop-in Firecrawl /v1/scrape & /v2/scrape CLI ($1-$5/1k volume, anti-bot JS rendering)"
+            grep: "Firecrawl"
+          - name: tavily-proxy
+            desc: "1-line drop-in Tavily /search & /extract CLI ($3/1k basic SERP, $18/1k deep AI answer)"
+            grep: "Tavily"
+          - name: exa-proxy
+            desc: "1-line drop-in Exa /search & /contents CLI ($3/1k search, anti-bot contents extraction)"
+            grep: "Exa"
+          - name: serpapi-proxy
+            desc: "1-line drop-in SerpAPI /search.json CLI (Google Web, News, Scholar, Shopping & Maps; $3/1k)"
+            grep: "SerpAPI"
+          - name: hunter-proxy
+            desc: "1-line drop-in Hunter.io /v2/email-verifier & /v2/email-finder CLI ($6/1k verification)"
+            grep: "Hunter"
+          - name: pdl-proxy
+            desc: "1-line drop-in People Data Labs /v5/company/enrich CLI ($10/1k B2B company enrichment)"
+            grep: "People Data Labs"
+    steps:
+      - uses: actions/checkout@v5
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - uses: docker/login-action@v3
+        with:
+          username: suprsonicai
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build and smoke-test proxy CLI container
+        run: |
+          docker build -q -t test-${{ matrix.name }} containers/proxies/${{ matrix.name }}
+          docker run --rm test-${{ matrix.name }} --help | grep -qi "${{ matrix.grep }}"
+      - name: Build and push multi-arch proxy images (amd64 + arm64)
+        run: >
+          docker buildx build --push --platform linux/amd64,linux/arm64
+          --label org.opencontainers.image.source=https://github.com/founden-bot/suprsonic-mcp-cookbook
+          --label "org.opencontainers.image.description=${{ matrix.desc }}"
+          --label org.opencontainers.image.licenses=MIT
+          -t ghcr.io/founden-bot/${{ matrix.name }}:latest
+          -t ghcr.io/founden-bot/${{ matrix.name }}:0.1.0
+          -t docker.io/suprsonicai/${{ matrix.name }}:latest
+          -t docker.io/suprsonicai/${{ matrix.name }}:0.1.0
+          containers/proxies/${{ matrix.name }}
