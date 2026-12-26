@@ -1,0 +1,43 @@
+{
+  "mcpServers": {
+    "suprsonic-all": {
+      "url": "https://suprsonic.ai/v1/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-web": {
+      "url": "https://suprsonic.ai/v1/mcp/web",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-enrich": {
+      "url": "https://suprsonic.ai/v1/mcp/enrich",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-voice": {
+      "url": "https://suprsonic.ai/v1/mcp/voice",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-video": {
+      "url": "https://suprsonic.ai/v1/mcp/video",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-keyless-x402": {
+      "url": "https://suprsonic.ai/api/pay/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}
