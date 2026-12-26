@@ -12,4 +12,5 @@ RUN chmod 755 /usr/local/bin/suprsonic-mcp-bridge
 
 USER user
 WORKDIR /home/user
+EXPOSE 3100
 ENTRYPOINT ["suprsonic-mcp-bridge"]
