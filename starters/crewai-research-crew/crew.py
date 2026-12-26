@@ -2,7 +2,7 @@
 
 import os
 from crewai import Agent, Crew, Task
-from suprsonic.integrations.crewai import suprsonic_crewai_tools
+from suprsonic import as_crewai_tools
 
 def main() -> None:
     if not os.environ.get("SUPRSONIC_API_KEY"):
@@ -11,7 +11,7 @@ def main() -> None:
         role="Web & Company Intelligence Analyst",
         goal="Gather fresh web facts, pricing details, and enriched company metadata",
         backstory="You verify every claim using live web search, Markdown scraping, and domain enrichment.",
-        tools=suprsonic_crewai_tools(["search", "scrape", "companies", "verify_email"]),
+        tools=as_crewai_tools(),
     )
     task = Task(
         description="Enrich vercel.com, scrape their pricing page, and produce a concise 3-bullet brief.",
