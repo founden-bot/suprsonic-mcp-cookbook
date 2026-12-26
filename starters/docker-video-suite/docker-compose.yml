@@ -1,5 +1,5 @@
 # Run Suprsonic's 12 multi-arch (linux/amd64 + linux/arm64) developer & video containers on ONE API key.
-# Free key (25 credits, no card): https://suprsonic.ai/get-api-key
+# Free key (25 credits, no card): https://suprsonic.ai/get-api-key?starter=video_download&lang=docker&utm_source=cookbook&utm_medium=docker_compose
 # Export SUPRSONIC_API_KEY=omk_... before running any profile below.
 services:
   mcp-server:
@@ -12,7 +12,7 @@ services:
   yt-dlp-api:
     image: suprsonicai/yt-dlp-api:latest
     ports:
-      - "8080:8080"
+      - "8000:8000"
     environment:
       SUPRSONIC_API_KEY: ${SUPRSONIC_API_KEY}
     profiles: ["api"]
