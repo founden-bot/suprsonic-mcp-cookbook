@@ -1,0 +1,96 @@
+{
+  "name": "Suprsonic Apify Drop-In Migration (1-Line Base URL Swap)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "suprsonic-apify-drop-in",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "webhook-in",
+      "name": "Webhook (Actor Input)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://suprsonic.ai/v1/apify/v2/acts/{{ $json.body.actorId || 'apify~google-search-scraper' }}/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "=Bearer {{ $env.SUPRSONIC_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body.input || { queries: 'stripe api pricing', resultsPerPage: 10 }) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "id": "suprsonic-apify-call",
+      "name": "Suprsonic /v1/apify Drop-In",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}"
+      },
+      "id": "webhook-out",
+      "name": "Return Dataset Items JSON",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (Actor Input)": {
+      "main": [
+        [
+          {
+            "node": "Suprsonic /v1/apify Drop-In",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Suprsonic /v1/apify Drop-In": {
+      "main": [
+        [
+          {
+            "node": "Return Dataset Items JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
