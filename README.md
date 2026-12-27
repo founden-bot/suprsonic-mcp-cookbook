@@ -106,3 +106,4 @@ All packages below require zero runtime dependencies, accept `SUPRSONIC_API_KEY`
 | npm | `exa-suprsonic` | `npx exa-suprsonic "AI agent frameworks 2026"` | Exa-compatible neural search & contents SDK & CLI |
 | PyPI | `firecrawl-suprsonic` | `pip install firecrawl-suprsonic` | Python Firecrawl-compatible scrape client |
 | Go | `suprsonic.ai/go/client@v0.2.0` | `go get suprsonic.ai/go/client@v0.2.0` | Unified Go client (search, scrape, screenshot, verify, enrich, site intel, research, transcribe, TTS, video) |
+| Packagist (PHP / Laravel) | `suprsonic/suprsonic` | `composer require suprsonic/suprsonic` | Zero-dependency PHP 8.1+ & Laravel unified SDK (search, scrape, screenshot, verify, enrich, site intel, research, transcribe, TTS, video) |
