@@ -1,0 +1,14 @@
+{
+  "name": "suprsonic",
+  "version": "1.0.0",
+  "description": "28 live web search, anti-bot scrape, YouTube/TikTok video, screenshot, TTS, and B2B enrichment MCP tools for Gemini CLI.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "suprsonic": {
+      "httpUrl": "https://suprsonic.ai/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    }
+  }
+}
