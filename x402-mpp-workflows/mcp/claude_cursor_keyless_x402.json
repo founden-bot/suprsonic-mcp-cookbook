@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "suprsonic-keyless-x402": {
+      "url": "https://suprsonic.ai/api/pay/mcp",
+      "transport": "streamable-http",
+      "notes": "All 31 pay-per-call tools ($0.01-$0.18 via Base USDC x402 or Tempo USDC.e Stripe MPP). No API key required."
+    },
+    "suprsonic-api-key": {
+      "url": "https://suprsonic.ai/v1/mcp",
+      "transport": "streamable-http",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      },
+      "notes": "Use 25 free credits + non-expiring $9/$29 packs or $1/1k volume balance at https://suprsonic.ai/get-api-key."
+    }
+  }
+}
