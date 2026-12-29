@@ -6,7 +6,7 @@ AI engineering teams building scraping and enrichment pipelines often start with
 
 | Dimension | Suprsonic Unified API | Multi-Vendor (Bright Data / Oxylabs / Firecrawl) |
 | --- | --- | --- |
-| Billing model | Non-expiring packs ($99 / $250 / $500) | Recurring monthly subscriptions + proxy minimums |
+| Billing model | Prepaid packs ($99 / $250 / $500) | Recurring monthly subscriptions + proxy minimums |
 | Fast scrape cost | ~$10.87 / 1k on $250 Growth Pack | Priced per plan at each vendor |
 | Included extras | SERP, Maps, Site-Intel, Voice, Email Verify | Scraping only (requires 3-4 extra vendors) |
 | Auth & SDKs | 1 API key (Python, TS, n8n, Hosted MCP) | Separate keys, webhooks, and billing portals |

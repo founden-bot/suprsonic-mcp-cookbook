@@ -11,7 +11,7 @@
       "headers": {
         "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
       },
-      "notes": "Use 25 free credits + non-expiring $9/$29 packs or $1/1k volume balance at https://suprsonic.ai/get-api-key."
+      "notes": "Use 25 free credits + prepaid $9/$29 packs or $1/1k volume balance at https://suprsonic.ai/get-api-key."
     }
   }
 }

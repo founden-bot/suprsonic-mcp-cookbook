@@ -4,7 +4,7 @@ Pair **Perplexity Sonar** (`sonar` / `sonar-pro`) synthesis with **Suprsonic** d
 
 - Full Perplexity developer brief: https://suprsonic.ai/briefs/perplexity
 - Try 14 Suprsonic APIs live with zero login: https://suprsonic.ai/apis/search | https://suprsonic.ai/apis/scrape | https://suprsonic.ai/apis/video-download | https://suprsonic.ai/apis/screenshot | https://suprsonic.ai/apis/tts
-- Pricing: 25 free credits on signup (no card), $9 Starter Pack (500 non-expiring credits), $29/mo Pro (7-day free trial), or $290 Pro Annual Pass (24,000 credits). Failed calls cost 0 credits.
+- Pricing: 25 free credits on signup (no card), $9 Starter Pack (500 credits, valid for 12 months), $29/mo Pro (7-day free trial), or $290 Pro Annual Pass (24,000 credits). Failed calls cost 0 credits.
 
 ## Why pair Perplexity Sonar with Suprsonic?
 

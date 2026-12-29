@@ -26,7 +26,7 @@ Connect **Suprsonic's hosted MCP server (28 AI agent tools)** to GitHub Copilot 
 
 - **Free start**: 25 free credits on email confirmation, no card required.
 - **7-day Pro Trial**: 300 credits free for 7 days ($0 today, then $29/mo for 2,000 credits) at [suprsonic.ai/app/subscription?plan=pro](https://suprsonic.ai/app/subscription?plan=pro&screen_hint=signup&sent_by=vscode_readme).
-- **One-time Credit Packs**: [500 non-expiring credits for $9](https://suprsonic.ai/get-api-key?buy_pack=starter_500&sent_by=vscode_readme) or [24,000 credits Pro Annual Pass for $290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&sent_by=vscode_readme).
+- **One-time Credit Packs**: [500 credits valid for 12 months for $9](https://suprsonic.ai/get-api-key?buy_pack=starter_500&sent_by=vscode_readme) or [24,000 credits Pro Annual Pass for $290](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&sent_by=vscode_readme).
 - **$0 on failed calls**: You are only charged when a call succeeds.
 
 ## Documentation & Support

@@ -306,8 +306,8 @@ function activate(context) {
       const choice = await vscode.window.showQuickPick(
         [
           { label: "Start Free 7-Day Pro Trial ($0 today, 300 credits, then $29/mo)", url: core.PRO_TRIAL_URL },
-          { label: "Buy 500 Non-Expiring Credits ($9 one-time Starter Pack)", url: core.STARTER_PACK_URL },
-          { label: "Pro Annual Pass ($290 once, 24,000 non-expiring credits, save $58)", url: "https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&sent_by=vscode_menu" },
+          { label: "Buy 500 Prepaid Credits ($9 one-time Starter Pack)", url: core.STARTER_PACK_URL },
+          { label: "Pro Annual Pass ($290 once, 24,000 credits valid for 12 months, save $58)", url: "https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&sent_by=vscode_menu" },
         ],
         { placeHolder: "Choose a Suprsonic upgrade option" }
       );

@@ -12,4 +12,4 @@ npm start
 
 - Try capabilities without signing in first: [suprsonic.ai/playground](https://suprsonic.ai/playground)
 - npm package: [suprsonic-ai-sdk](https://www.npmjs.com/package/suprsonic-ai-sdk)
-- Pricing: 25 free credits (no card), non-expiring $9 Starter Pack (500 credits), Pro $29/mo (7-day / 300-credit free trial), or $290 Pro Annual Pass (24,000 credits). Failed calls cost $0.
+- Pricing: 25 free credits (no card), $9 Starter Pack (500 credits, valid for 12 months), Pro $29/mo (7-day / 300-credit free trial), or $290 Pro Annual Pass (24,000 credits). Failed calls cost $0.

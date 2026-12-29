@@ -175,15 +175,15 @@ def _start_or_reuse_device_login() -> dict[str, Any] | None:
 def _billing_links_text(utm_source: str, *, include_pro_trial: bool = True) -> str:
     lines = [
         f"- Free API Key (25 credits, no card): {BASE_URL}/get-api-key?lang=mcp&utm_source={utm_source}&utm_medium=docker_mcp",
-        f"- $9 Starter Pack (500 non-expiring credits, Stripe invoice PDF): {BASE_URL}/get-api-key?buy_pack=starter_500&utm_source={utm_source}&utm_medium=docker_mcp&utm_campaign=pack",
-        f"- $29 Developer Pack (2,500 non-expiring credits): {BASE_URL}/get-api-key?buy_pack=dev_29&utm_source={utm_source}&utm_medium=docker_mcp&utm_campaign=pack",
+        f"- $9 Starter Pack (500 credits valid for 12 months, Stripe invoice PDF): {BASE_URL}/get-api-key?buy_pack=starter_500&utm_source={utm_source}&utm_medium=docker_mcp&utm_campaign=pack",
+        f"- $29 Developer Pack (2,500 credits valid for 12 months): {BASE_URL}/get-api-key?buy_pack=dev_29&utm_source={utm_source}&utm_medium=docker_mcp&utm_campaign=pack",
     ]
     if include_pro_trial:
         lines.append(
             f"- Pro Plan ($29/mo, 7-day free trial with 300 credits, then 2,000 cr/mo): {BASE_URL}/app/subscription?plan=pro&sent_by=api_dashboard&screen_hint=signup"
         )
     lines.extend([
-        f"- $290 Pro Annual Pass (24,000 non-expiring credits, save $58): {BASE_URL}/get-api-key?buy_pack=annual_pro_290&utm_source={utm_source}&utm_medium=docker_mcp&utm_campaign=pack",
+        f"- $290 Pro Annual Pass (24,000 credits valid for 12 months, save $58): {BASE_URL}/get-api-key?buy_pack=annual_pro_290&utm_source={utm_source}&utm_medium=docker_mcp&utm_campaign=pack",
         f"- $25 Volume API Balance (per-1,000 rates from $1/1k scrape, $3/1k SERP, $6/1k email verify): {BASE_URL}/get-api-key?buy_pack=balance_25&utm_source={utm_source}&utm_medium=docker_mcp&utm_campaign=pack",
     ])
     return "\n".join(lines)

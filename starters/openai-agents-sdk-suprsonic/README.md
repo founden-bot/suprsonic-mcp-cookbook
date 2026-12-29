@@ -11,5 +11,5 @@ python agent.py
 ```
 
 ## Links
-- Credit Packs (no expiry): https://suprsonic.ai/plans
+- Credit Packs (valid for 12 months): https://suprsonic.ai/plans
 - OpenAPI Spec: https://suprsonic.ai/v1/openapi.json

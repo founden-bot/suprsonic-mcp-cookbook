@@ -39,4 +39,4 @@ npx mppx https://suprsonic.ai/api/pay/video-download -X POST -H "Content-Type: a
 
 ## Graduating to High Volume ($9 / $29 Packs or $1/1k Volume Balance)
 
-Once an agent runs recurring batches, switch from `/api/pay/*` to one prepaid API key (`https://suprsonic.ai/get-api-key`, 25 free credits, non-expiring $9 Starter / $29 Developer packs, or $1/1k volume balance). Same JSON schemas, zero failed-call billing (`X-Credits-Used: 0`).
+Once an agent runs recurring batches, switch from `/api/pay/*` to one prepaid API key (`https://suprsonic.ai/get-api-key`, 25 free credits, prepaid $9 Starter / $29 Developer packs, or $1/1k volume balance). Same JSON schemas, zero failed-call billing (`X-Credits-Used: 0`).

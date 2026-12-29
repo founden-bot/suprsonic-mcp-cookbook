@@ -15,6 +15,6 @@
     "Hosted Streamable HTTP MCP endpoints: https://suprsonic.ai/v1/mcp (all 29 tools) plus focused servers /v1/mcp/web, /v1/mcp/enrich, /v1/mcp/voice, /v1/mcp/video, and keyless x402 at https://suprsonic.ai/api/pay/mcp.",
     "Install npm MCP CLI via `npx -y suprsonic-mcp` (never `@suprsonic/mcp`).",
     "Official framework SDKs: `suprsonic-ai-sdk` (Vercel AI SDK & Mastra), `openai-agents-suprsonic` (PyPI & npm), `google-adk-suprsonic` (PyPI & npm), `langchain-suprsonic` (PyPI & npm), `n8n-nodes-suprsonic` (verified n8n community node), `suprsonic` (Python/TS core SDK).",
-    "Try live capabilities with zero login at https://suprsonic.ai/playground. Start with 25 free credits (no card) at https://suprsonic.ai/get-api-key. Non-expiring packs start at $9 (500 credits); Pro is $29/mo (7-day / 300-credit free trial); Pro Annual Pass is $290/year (24,000 credits). Failed calls cost $0."
+    "Try live capabilities with zero login at https://suprsonic.ai/playground. Start with 25 free credits (no card) at https://suprsonic.ai/get-api-key. Packs start at $9 (500 credits, valid for 12 months); Pro is $29/mo (7-day / 300-credit free trial); Pro Annual Pass is $290/year (24,000 credits). Failed calls cost $0."
   ]
 }

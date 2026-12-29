@@ -55,10 +55,10 @@
 ## Pricing (No Monthly Minimum Required, $0 on Failed Calls)
 
 - **Free Start:** 25 free credits on email confirmation, no credit card required ([suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=suprsonic-mcp-cookbook))
-- **One-Time Non-Expiring Credit Packs:** [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=suprsonic-mcp-cookbook), [$29 Developer Pack (2,500 credits)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=github&utm_medium=suprsonic-mcp-cookbook), [$99 Pro Pack (9,000 credits, +10% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=github&utm_medium=suprsonic-mcp-cookbook), [$250 Volume Pack (23,000 credits, +15% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=github&utm_medium=suprsonic-mcp-cookbook)
+- **One-Time Credit Packs (valid for 12 months):** [$9 Starter Pack (500 credits)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=suprsonic-mcp-cookbook), [$29 Developer Pack (2,500 credits)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=github&utm_medium=suprsonic-mcp-cookbook), [$99 Pro Pack (9,000 credits, +10% bonus)](https://suprsonic.ai/get-api-key?buy_pack=pro_99&utm_source=github&utm_medium=suprsonic-mcp-cookbook), [$250 Volume Pack (23,000 credits, +15% bonus)](https://suprsonic.ai/get-api-key?buy_pack=volume_250&utm_source=github&utm_medium=suprsonic-mcp-cookbook)
 - **Prepaid Volume Balances ($25 to $2,500):** Pay per 1,000 calls ($1-$10/1k) with zero subscription ([suprsonic.ai/get-api-key?buy_pack=balance_25](https://suprsonic.ai/get-api-key?buy_pack=balance_25&utm_source=github&utm_medium=suprsonic-mcp-cookbook))
 - **Pro Plan ($29/month):** 2,000 credits/month with a **7-day free trial (300 credits, $0 due today)** ([suprsonic.ai/plans](https://suprsonic.ai/plans))
-- **Pro Annual Pass ($290/year):** [24,000 non-expiring credits (12 months for the price of 10, save $58)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=suprsonic-mcp-cookbook)
+- **Pro Annual Pass ($290/year):** [24,000 credits valid for 12 months (12 months for the price of 10, save $58)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=suprsonic-mcp-cookbook)
 - **Keyless Pay-Per-Call (x402 / Stripe MPP):** Pay per call with USDC or Stripe MPP at [suprsonic.ai/pay-per-call](https://suprsonic.ai/pay-per-call)
 
 ## Quickstart
@@ -86,7 +86,7 @@ See [`starters/docker-video-suite/`](starters/docker-video-suite/README.md) and 
 Need a single copy-paste production stack? Open [`starters/docker-n8n-suprsonic-stack/`](./starters/docker-n8n-suprsonic-stack/) and run `docker compose up -d` to launch **n8n** (`:5678`), **`suprsonicai/yt-dlp-api`** (`:8000`), and **`suprsonicai/mcp-server --http`** (`:3100/mcp`) wired to ONE `SUPRSONIC_API_KEY`, complete with importable n8n workflows for cloud-safe video downloads and 1-line `/v1/apify` drop-in migration.
 
 - **25 free credits (Docker tab prefilled):** [suprsonic.ai/get-api-key?starter=video_download&lang=docker](https://suprsonic.ai/get-api-key?starter=video_download&lang=docker&utm_source=cookbook&utm_medium=readme)
-- **One-time Stripe credit packs (never expire):** [$9 Starter (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=cookbook&utm_medium=readme) | [$29 Developer (2,500 cr)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=cookbook&utm_medium=readme) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=cookbook&utm_medium=readme)
+- **One-time Stripe credit packs (valid for 12 months):** [$9 Starter (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=cookbook&utm_medium=readme) | [$29 Developer (2,500 cr)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=cookbook&utm_medium=readme) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=cookbook&utm_medium=readme)
 - **Recurring Pro Plan ($29/mo, 7-day free trial):** [Start Pro 7-day trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=api_dashboard&screen_hint=signup)
 
 ## Zero-Dependency Category & Drop-In SDKs (npm, PyPI, Go)

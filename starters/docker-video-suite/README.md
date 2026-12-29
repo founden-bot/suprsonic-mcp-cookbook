@@ -20,4 +20,4 @@
 ## Pricing & Instant Playground
 
 - Try live in your browser (zero login): [suprsonic.ai/playground](https://suprsonic.ai/playground?utm_source=github&utm_medium=cookbook&utm_campaign=docker_suite)
-- Non-expiring Stripe packs ($0 on failed calls): **$9** Starter (500 cr), **$29** Dev (2,500 cr), **$99** Pro (9,000 cr), **$290** Pro Annual Pass (24,000 cr) at [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=cookbook&utm_campaign=docker_suite).
+- Prepaid Stripe packs ($0 on failed calls): **$9** Starter (500 cr), **$29** Dev (2,500 cr), **$99** Pro (9,000 cr), **$290** Pro Annual Pass (24,000 cr) at [suprsonic.ai/plans](https://suprsonic.ai/plans?utm_source=github&utm_medium=cookbook&utm_campaign=docker_suite).

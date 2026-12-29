@@ -7,4 +7,4 @@ Import either blueprint JSON directly into Make.com (`Scenarios -> Create a new 
 
 - **Free API key (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=make-blueprints)
 - **Official Make.com playbook:** [suprsonic.ai/integrations/make](https://suprsonic.ai/integrations/make?utm_source=github&utm_medium=make-blueprints)
-- **Non-expiring packs & volume balances:** [$9 Starter Pack (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=make-blueprints) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=make-blueprints)
+- **Prepaid packs & volume balances:** [$9 Starter Pack (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=make-blueprints) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=make-blueprints)

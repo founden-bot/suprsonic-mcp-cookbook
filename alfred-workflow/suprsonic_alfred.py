@@ -190,7 +190,7 @@ def build_filter_response(
         return alfred_items([
             {"title": f"{email}: {credits:,} credits remaining ({plan} plan)", "subtitle": "Press Enter to open Suprsonic API dashboard", "arg": make_arg("open", f"{BASE_URL}/app/api")},
             {"title": "Start Free 7-Day Pro Trial ($0 Today, 300 Credits)", "subtitle": "Then $29/mo for 2,000 credits. Cancel anytime.", "arg": make_arg("open", PRO_TRIAL_URL)},
-            {"title": "Buy 500 Non-Expiring Credits ($9 Starter Pack)", "subtitle": "One-time payment, never expires, $0 on failed calls", "arg": make_arg("open", STARTER_PACK_URL)},
+            {"title": "Buy 500 Prepaid Credits ($9 Starter Pack)", "subtitle": "One-time payment, no subscription, $0 on failed calls", "arg": make_arg("open", STARTER_PACK_URL)},
         ])
 
     if cmd == "scrape":
@@ -227,7 +227,7 @@ def build_filter_response(
             links = extract_402_links(body)
             return alfred_items([
                 {"title": "Out of Credits: Start Free 7-Day Pro Trial ($0 Today)", "subtitle": "300 credits free for 7 days, then $29/mo", "arg": make_arg("open", links["plan_url"])},
-                {"title": "Out of Credits: Buy 500 Non-Expiring Credits ($9)", "subtitle": "One-time Starter Pack, never expires", "arg": make_arg("open", links["pack_url"])},
+                {"title": "Out of Credits: Buy 500 Prepaid Credits ($9)", "subtitle": "One-time Starter Pack, no subscription", "arg": make_arg("open", links["pack_url"])},
             ])
         if status >= 400 or body.get("success") is False:
             return alfred_items([{"title": f"Search error (HTTP {status})", "subtitle": str(body.get("detail") or "Try again"), "valid": False}])

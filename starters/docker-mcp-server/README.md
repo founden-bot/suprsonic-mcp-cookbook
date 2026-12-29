@@ -64,7 +64,7 @@ Connect your agent framework or workflow tool to `http://localhost:3100/mcp`.
 - On low balance or HTTP 402, the container surfaces signed 1-click Stripe top-up links directly in the response so production agents recover immediately.
 - **Free Start (25 credits, no card):** [suprsonic.ai/get-api-key](https://suprsonic.ai/get-api-key?utm_source=github&utm_medium=docker_mcp_starter)
 - **Recurring Pro Plan ($29/mo, 7-day / 300-credit free trial):** [Start Pro 7-day trial](https://suprsonic.ai/app/subscription?plan=pro&sent_by=docker_mcp_starter&screen_hint=signup)
-- **One-Time Non-Expiring Credit Packs:** [$9 Starter (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=docker_mcp_starter) | [$29 Developer (2,500 cr)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=github&utm_medium=docker_mcp_starter) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=docker_mcp_starter) | [$25 Volume Balance](https://suprsonic.ai/get-api-key?buy_pack=balance_25&utm_source=github&utm_medium=docker_mcp_starter)
+- **One-Time Credit Packs (valid for 12 months):** [$9 Starter (500 cr)](https://suprsonic.ai/get-api-key?buy_pack=starter_500&utm_source=github&utm_medium=docker_mcp_starter) | [$29 Developer (2,500 cr)](https://suprsonic.ai/get-api-key?buy_pack=dev_29&utm_source=github&utm_medium=docker_mcp_starter) | [$290 Pro Annual Pass (24,000 cr)](https://suprsonic.ai/get-api-key?buy_pack=annual_pro_290&utm_source=github&utm_medium=docker_mcp_starter) | [$25 Volume Balance](https://suprsonic.ai/get-api-key?buy_pack=balance_25&utm_source=github&utm_medium=docker_mcp_starter)
 
 ## Prefer Zero-Container Hosted MCP?
 

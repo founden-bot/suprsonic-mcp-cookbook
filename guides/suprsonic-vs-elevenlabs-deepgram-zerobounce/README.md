@@ -9,8 +9,8 @@ Voice-AI agencies (LiveKit, Pipecat, Vapi, Retell) and AI automation studios rar
 - **Google SERP & Maps:** HTTP 200 (`2,065 ms` / `4,528 ms`)
 
 ## Pack Sizing Guide
-- **$99 Pro Pack (9,000 non-expiring credits):** Ideal for early voice/agent pilots and boutique automation studios.
-- **$250 Growth Pack (23,000 non-expiring credits):** Lowest per-call blended rate for active multi-client agencies.
+- **$99 Pro Pack (9,000 credits valid for 12 months):** Ideal for early voice/agent pilots and boutique automation studios.
+- **$250 Growth Pack (23,000 credits valid for 12 months):** Lowest per-call blended rate for active multi-client agencies.
 - **$500 Volume Balance:** High-volume production pipelines with zero recurring seat fees.
 
 Explore all packs and hosted MCP setup: https://suprsonic.ai/plans

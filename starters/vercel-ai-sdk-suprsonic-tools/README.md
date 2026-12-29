@@ -10,5 +10,5 @@ npx tsx index.ts
 ```
 
 ## Plans & Docs
-- One-time non-expiring packs ($29 / $99 / $250 / $500): https://suprsonic.ai/plans
+- One-time prepaid packs ($29 / $99 / $250 / $500): https://suprsonic.ai/plans
 - Remote MCP endpoint: https://suprsonic.ai/mcp

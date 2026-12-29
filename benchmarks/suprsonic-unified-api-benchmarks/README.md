@@ -15,7 +15,7 @@ Reproducible open-source **latency and cost-per-1,000 benchmark suite** comparin
 
 ## Monthly Agency Workload Cost (100k Fast Scrapes + 25k SERP + 10k Maps + 10k Email Verifies + 10k Site Intel)
 - **Typical 5-Vendor Stack:** ~$2,344 / month (plus 5 subscriptions, 5 keys, 5 invoices)
-- **Suprsonic Prepaid Balance:** **$315 total** (one $250 Growth Pack + one $99 Pro Pack = $349 with +10%-15% bonus credits, zero monthly minimums, credits never expire)
+- **Suprsonic Prepaid Balance:** **$315 total** (one $250 Growth Pack + one $99 Pro Pack = $349 with +10%-15% bonus credits, zero monthly minimums, credits valid for 12 months)
 
 ## Run the Benchmark Yourself
 ```bash
@@ -37,7 +37,7 @@ python run_benchmarks.py
 
 Prices compared are each vendor's own published price on the plan named, at the monthly volume that plan includes (read 8 Dec 2026); their larger plans cost less per 1,000. Suprsonic is not affiliated with or endorsed by the vendors named here; their names are trademarks of their owners.
 
-### Prepaid Credit Packs (No Recurring Seat Fees, Credits Never Expire)
+### Prepaid Credit Packs (No Recurring Seat Fees, Valid for 12 Months)
 - **Free Sandbox:** 100 free credits on signup at [suprsonic.ai/app/api](https://suprsonic.ai/app/api) (no card required)
 - **Pro Pack ($99 one-time):** 9,000 credits (+10% bonus) at [suprsonic.ai/plans?buy_pack=pro_99](https://suprsonic.ai/plans?buy_pack=pro_99)
 - **Growth Pack ($250 one-time):** 23,000 credits (+15% bonus) at [suprsonic.ai/plans?buy_pack=volume_250](https://suprsonic.ai/plans?buy_pack=volume_250)

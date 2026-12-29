@@ -92,7 +92,7 @@ class BillingModal extends Modal {
     contentEl.createEl("p", { text: this.message });
     const box = contentEl.createDiv({ cls: "suprsonic-billing-actions" });
     const trialBtn = box.createEl("button", { text: "Start Free 7-Day Pro Trial ($0 Today, 300 Credits)", cls: "mod-cta" });
-    const packBtn = box.createEl("button", { text: "Buy 500 Non-Expiring Credits ($9 Starter Pack)" });
+    const packBtn = box.createEl("button", { text: "Buy 500 Prepaid Credits ($9 Starter Pack)" });
     trialBtn.addEventListener("click", () => {
       window.open(this.links.planUrl, "_blank");
       this.close();
@@ -163,7 +163,7 @@ class SuprsonicSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Credits & Plans")
-      .setDesc("Failed calls cost 0 credits. Start a Free 7-day Pro trial ($0 today) or buy non-expiring packs from $9.")
+      .setDesc("Failed calls cost 0 credits. Start a Free 7-day Pro trial ($0 today) or buy prepaid packs (valid for 12 months) from $9.")
       .addButton((btn) =>
         btn.setButtonText("7-Day Pro Trial").onClick(() => window.open(core.PRO_TRIAL_URL, "_blank"))
       )

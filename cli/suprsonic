@@ -186,7 +186,7 @@ def format_error(status: int, payload: dict[str, Any]) -> str:
         lines.append("")
         lines.append("Add credits without leaving your terminal:")
         lines.append(f"  - Start Free 7-day Pro Trial (300 credits, $0 today): {links['plan_url']}")
-        lines.append(f"  - Buy 500 non-expiring credits ($9 once):             {links['pack_url']}")
+        lines.append(f"  - Buy 500 credits valid for 12 months ($9 once):             {links['pack_url']}")
     return "\n".join(lines)
 
 
