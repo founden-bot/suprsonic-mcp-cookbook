@@ -2,6 +2,9 @@
 
 > **GitHub Template Repository:** Click **Use this template** to spin up runnable AI-agent, Docker MCP, n8n, Make.com, and Apify-migration workflows wired to **one `SUPRSONIC_API_KEY`** across 27+ live web-data, B2B enrichment, video, and voice capabilities.
 
+- **Python SDK (`suprsonic==0.3.26` on PyPI):** `pip install suprsonic` includes built-in drop-in `GoogleSearch` (SerpAPI), `TavilyClient` (Tavily), and `FirecrawlApp` (Firecrawl) clients alongside video download, clipping, ad breakdown, and scraping on one key ([PyPI](https://pypi.org/project/suprsonic/0.3.26/)).
+- **n8n Verified Community Node (`n8n-nodes-suprsonic` v0.3.4, approved by n8n for n8n Cloud):** download & clip YouTube/TikTok/Instagram/Facebook/X videos, pull captions, watch frames, and break down ads with zero self-hosted `yt-dlp` ([n8n guide & JSON workflows](https://suprsonic.ai/integrations/n8n)).
+- **5 Claude Code / Codex Video Skills (`skills/`):** [`watch-video`](skills/watch-video/SKILL.md), [`video-clip`](skills/video-clip/SKILL.md), [`video-transcript`](skills/video-transcript/SKILL.md), [`video-subtitle`](skills/video-subtitle/SKILL.md), and [`video-ad-breakdown`](skills/video-ad-breakdown/SKILL.md).
 - **Try zero-login live playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground)
 - **Hosted MCP (all 28 tools):** `https://suprsonic.ai/v1/mcp` (`Authorization: Bearer $SUPRSONIC_API_KEY`)
 - **Focused Hosted MCP Servers (smaller tool context):**
