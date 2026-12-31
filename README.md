@@ -24,12 +24,13 @@
 - **Official Obsidian Plugin (`v1.0.0`):** [`obsidian-plugin/`](obsidian-plugin/) + [`suprsonic-obsidian-1.0.0.zip`](https://github.com/founden-bot/suprsonic-mcp-cookbook/releases/latest/download/suprsonic-obsidian-1.0.0.zip) ([suprsonic.ai/obsidian](https://suprsonic.ai/obsidian)): clip JS webpages to clean Markdown notes, insert YouTube/TikTok transcripts & Google SERP citations.
 - **Local stdio MCP CLI:** `npx -y suprsonic-mcp`
 - **Official MCP Registry:** `registry.modelcontextprotocol.io` (`ai.suprsonic`)
-- **Machine-readable discovery:** [`/.well-known/mcp.json`](https://suprsonic.ai/.well-known/mcp.json) | [`/facts.json`](https://suprsonic.ai/facts.json) | [`/llms.txt`](https://suprsonic.ai/llms.txt) | [`/openapi.json`](https://suprsonic.ai/openapi.json) | [`/briefs`](https://suprsonic.ai/briefs)
+- **Machine-readable discovery:** [`/.well-known/mcp.json`](https://suprsonic.ai/.well-known/mcp.json) | [`/facts.json`](https://suprsonic.ai/facts.json) | [`/llms.txt`](https://suprsonic.ai/llms.txt) | [`/openapi.json`](https://suprsonic.ai/openapi.json) | [`/briefs`](https://suprsonic.ai/briefs) | [`/agent-api-brief.md`](https://suprsonic.ai/agent-api-brief.md)
 
 ## Ready-to-Run Framework & Workflow Starters
 
 | Ecosystem / Framework | Starter Directory | Package / Connection |
 |---|---|---|
+| **1 Key vs 4 Keys (Search + Scrape + Enrich + Speech)** | [`starters/one-key-vs-four-keys/`](starters/one-key-vs-four-keys/) | Zero-dep Python & Node 22+ + Claude/Gemini/Cursor MCP (replaces 4 vendor keys) |
 | **Test Before Production (0 Credits)** | [`starters/test-agent-integration-before-production/`](starters/test-agent-integration-before-production/) | Local loopback HTTP server + `POST /v1/agent/validate` (Python & Node 20+) |
 | **Docker MCP Server (amd64/arm64)** | [`starters/docker-mcp-server/`](starters/docker-mcp-server/) | `docker pull suprsonicai/mcp-server` + Compose |
 | **Apify Actor Drop-In Migration** | [`starters/apify-migration-drop-in/`](starters/apify-migration-drop-in/) | Python & Node 20+ (Maps, SERP, Scrape, Video) |
