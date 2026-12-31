@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "suprsonic": {
+      "type": "http",
+      "url": "https://suprsonic.ai/v1/mcp",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-web": {
+      "type": "http",
+      "url": "https://suprsonic.ai/v1/mcp/web",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-enrich": {
+      "type": "http",
+      "url": "https://suprsonic.ai/v1/mcp/enrich",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    },
+    "suprsonic-voice": {
+      "type": "http",
+      "url": "https://suprsonic.ai/v1/mcp/voice",
+      "headers": {
+        "Authorization": "Bearer ${SUPRSONIC_API_KEY}"
+      }
+    }
+  }
+}
