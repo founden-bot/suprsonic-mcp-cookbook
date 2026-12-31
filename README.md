@@ -30,6 +30,7 @@
 
 | Ecosystem / Framework | Starter Directory | Package / Connection |
 |---|---|---|
+| **Test Before Production (0 Credits)** | [`starters/test-agent-integration-before-production/`](starters/test-agent-integration-before-production/) | Local loopback HTTP server + `POST /v1/agent/validate` (Python & Node 20+) |
 | **Docker MCP Server (amd64/arm64)** | [`starters/docker-mcp-server/`](starters/docker-mcp-server/) | `docker pull suprsonicai/mcp-server` + Compose |
 | **Apify Actor Drop-In Migration** | [`starters/apify-migration-drop-in/`](starters/apify-migration-drop-in/) | Python & Node 20+ (Maps, SERP, Scrape, Video) |
 | **Make.com Scenario Blueprints** | [`starters/make-com-blueprints/`](starters/make-com-blueprints/) | 2 importable JSON blueprints (Ad Breakdown, Maps) |
