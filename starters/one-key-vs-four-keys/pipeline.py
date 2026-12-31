@@ -46,14 +46,14 @@ def validate_only(domain: str, query: str) -> int:
         print("Set SUPRSONIC_API_KEY for 0-credit live validation (25 free credits at https://suprsonic.ai/get-api-key), or run `npx suprsonic serve --port 8765` for an offline loopback mock.", file=sys.stderr)
         return 1
     checks = [
-        {"capability": "search", "params": {"query": query, "num": 3}},
+        {"capability": "search", "params": {"query": query}},
         {"capability": "scrape", "params": {"url": f"https://{domain}", "mode": "fast"}},
         {"capability": "companies", "params": {"domain": domain}},
         {"capability": "tts", "params": {"text": f"Research briefing ready for {domain}."}},
     ]
     for item in checks:
         status, _, data = post_json("/v1/agent/validate", item, api_key=api_key)
-        print(f"[validate] {item['capability']:10s} -> HTTP {status} | ok={data.get('valid', data.get('ok'))}")
+        print(f"[validate] {item['capability']:10s} -> HTTP {status} | ok={((data.get('data') or {}).get('validated') if data.get('success') else False)}")
     return 0
 
 
@@ -64,14 +64,14 @@ def run_live(domain: str, query: str) -> int:
         return 1
 
     steps = [
-        ("1. Search", "/v1/search", {"query": query, "num": 3}),
+        ("1. Search", "/v1/search", {"query": query}),
         ("2. Scrape", "/v1/scrape", {"url": f"https://{domain}", "mode": "fast"}),
         ("3. Enrich", "/v1/companies/find", {"domain": domain}),
         ("4. Speech", "/v1/speech/synthesize", {"text": f"Executive summary ready for {domain}."}),
     ]
     for label, path, payload in steps:
         status, headers, data = post_json(path, payload, api_key=api_key)
-        rem = headers.get("X-Suprsonic-Credits-Remaining") or (data.get("meta") or {}).get("credits_remaining")
+        rem = headers.get("X-Credits-Remaining") or (data.get("metadata") or {}).get("credits_remaining")
         topup = headers.get("X-Suprsonic-Topup-Url")
         print(f"{label:10s} {path:24s} -> HTTP {status} | credits_remaining={rem}")
         if status == 402:
