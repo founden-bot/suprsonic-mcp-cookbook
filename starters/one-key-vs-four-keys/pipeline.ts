@@ -28,7 +28,7 @@ async function callSuprsonic(path: string, body: Record<string, unknown>) {
     body: JSON.stringify(body),
   });
   const data = (await res.json()) as Record<string, unknown>;
-  const remaining = res.headers.get("x-suprsonic-credits-remaining");
+  const remaining = res.headers.get("x-credits-remaining");
   const topup = res.headers.get("x-suprsonic-topup-url");
   console.log(`${path} -> HTTP ${res.status} | credits_remaining=${remaining ?? "n/a"}`);
   if (topup) console.log(`  Low credits top-up URL: ${topup}`);
@@ -39,7 +39,7 @@ async function callSuprsonic(path: string, body: Record<string, unknown>) {
 }
 
 async function main() {
-  await callSuprsonic("/v1/search", { query, num: 3 });
+  await callSuprsonic("/v1/search", { query });
   await callSuprsonic("/v1/scrape", { url: `https://${domain}`, mode: "fast" });
   await callSuprsonic("/v1/companies/find", { domain });
   await callSuprsonic("/v1/speech/synthesize", { text: `Executive briefing ready for ${domain}.` });
