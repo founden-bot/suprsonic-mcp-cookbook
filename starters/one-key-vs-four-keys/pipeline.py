@@ -40,14 +40,17 @@ def post_json(path: str, payload: dict, api_key: str | None = None) -> tuple[int
 
 
 def validate_only(domain: str, query: str) -> int:
-    """Validate payloads via POST /v1/agent/validate (0 credits, no API key required for schema check)."""
+    """Validate payloads via POST /v1/agent/validate (0 credits spent; requires SUPRSONIC_API_KEY)."""
+    api_key = os.environ.get("SUPRSONIC_API_KEY", "").strip()
+    if not api_key:
+        print("Set SUPRSONIC_API_KEY for 0-credit live validation (25 free credits at https://suprsonic.ai/get-api-key), or run `npx suprsonic serve --port 8765` for an offline loopback mock.", file=sys.stderr)
+        return 1
     checks = [
         {"capability": "search", "params": {"query": query, "num": 3}},
         {"capability": "scrape", "params": {"url": f"https://{domain}", "mode": "fast"}},
         {"capability": "companies", "params": {"domain": domain}},
         {"capability": "tts", "params": {"text": f"Research briefing ready for {domain}."}},
     ]
-    api_key = os.environ.get("SUPRSONIC_API_KEY")
     for item in checks:
         status, _, data = post_json("/v1/agent/validate", item, api_key=api_key)
         print(f"[validate] {item['capability']:10s} -> HTTP {status} | ok={data.get('valid', data.get('ok'))}")
