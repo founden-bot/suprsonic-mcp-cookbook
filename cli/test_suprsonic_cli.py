@@ -48,31 +48,41 @@ class TestSuprsonicCli(unittest.TestCase):
         self.assertEqual(saved.stat().st_mode & 0o777, 0o600)
         self.assertEqual(self.cli.resolve_key(), "omk_test_12345")
 
-    def test_extract_402_links_nested_and_flat(self) -> None:
-        nested = {
-            "detail": {
-                "title": "Insufficient credits",
-                "pack_pay_link": "https://suprsonic.ai/pay/signed-pack",
-                "plan_pay_link": "https://suprsonic.ai/pay/signed-plan",
-            }
-        }
-        links = self.cli.extract_402_links(nested)
-        self.assertEqual(links["pack_url"], "https://suprsonic.ai/pay/signed-pack")
-        self.assertEqual(links["plan_url"], "https://suprsonic.ai/pay/signed-plan")
+    def test_402_does_not_label_a_developer_link_as_a_starter_pack(self) -> None:
+        url = "https://suprsonic.ai/api/subscription/pack-pay/dev"
+        msg = self.cli.format_error(402, {"error": {"detail": "Insufficient credits", "payment_url": url}})
+        self.assertIn(url, msg)
+        self.assertNotIn("$9", msg)
+        self.assertNotIn("Trial", msg)
+        self.assertIn("suprsonic topup", msg)
+        guidance = "Review 2500 credits for $29 at " + url
+        self.assertIn(guidance, self.cli.format_error(402, {"detail": {"tell_user": guidance}}))
 
-        flat = {
-            "status": 402,
-            "detail": "Not enough credits",
-            "checkout_url": "https://suprsonic.ai/pay/flat-pack",
-        }
-        links2 = self.cli.extract_402_links(flat)
-        self.assertEqual(links2["pack_url"], "https://suprsonic.ai/pay/flat-pack")
-        self.assertEqual(links2["plan_url"], self.cli.PRO_TRIAL_FALLBACK)
+    def test_private_offer_matches_selected_pack(self) -> None:
+        self.cli.save_key("omk_test")
+        url = "https://suprsonic.ai/api/subscription/pack-pay/dev"
+        offer = {"name": "Developer", "url": url, "price_usd": 29, "credits": 2500,
+                 "kind": "credit_pack", "valid_months": 12, "recurring": False}
+        data = {"selected_offer": offer, "checkout_url": url, "offers": [{"url": "private-alternative"}]}
 
-    def test_format_402_error_includes_trial_and_pack(self) -> None:
-        msg = self.cli.format_error(402, {"detail": "Out of credits"})
-        self.assertIn("Free 7-day Pro Trial", msg)
-        self.assertIn("starter_500", msg)
+        def reply(method, endpoint, **kwargs):
+            self.assertEqual(method, "GET")
+            self.assertTrue(endpoint.endswith("/v1/account/topup?source=homebrew-topup&pack=dev"))
+            self.assertEqual(kwargs["headers"]["Authorization"], "Bearer omk_test")
+            return 200, {"success": True, "data": data}
+
+        selected = self.cli.get_topup("dev", transport=reply)
+        self.assertEqual(selected, offer)
+        self.assertIn("$29 once, valid for 12 months", self.cli._checkout_terms(selected))
+        data["checkout_url"] = "https://suprsonic.ai/api/subscription/pack-pay/other"
+        with self.assertRaises(self.cli.CliError):
+            self.cli.get_topup("dev", transport=reply)
+
+    def test_trial_terms_need_the_live_renewal(self) -> None:
+        trial = {"kind": "trial", "credits": 300, "price_usd": 0, "card_required": True}
+        self.assertIsNone(self.cli._checkout_terms(trial))
+        trial["then_usd_per_month"] = 32
+        self.assertIn("card required, then $32/month", self.cli._checkout_terms(trial))
 
     def test_device_login_polls_until_token(self) -> None:
         calls = []
