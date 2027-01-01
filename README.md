@@ -6,6 +6,7 @@
 - **n8n Verified Community Node (`n8n-nodes-suprsonic` v0.3.4, approved by n8n for n8n Cloud):** download & clip YouTube/TikTok/Instagram/Facebook/X videos, pull captions, watch frames, and break down ads with zero self-hosted `yt-dlp` ([n8n guide & JSON workflows](https://suprsonic.ai/integrations/n8n)).
 - **5 Claude Code / Codex Video Skills (`skills/`):** [`watch-video`](skills/watch-video/SKILL.md), [`video-clip`](skills/video-clip/SKILL.md), [`video-transcript`](skills/video-transcript/SKILL.md), [`video-subtitle`](skills/video-subtitle/SKILL.md), and [`video-ad-breakdown`](skills/video-ad-breakdown/SKILL.md).
 - **Try zero-login live playground:** [suprsonic.ai/playground](https://suprsonic.ai/playground)
+- **1-Click OAuth MCP Install (Cursor, VS Code, Claude Code, Codex):** [Install in Cursor](https://suprsonic.ai/mcp?client=cursor) · [Install in VS Code](https://suprsonic.ai/mcp?client=vscode) · OAuth endpoint `https://suprsonic.ai/v1/mcp/connect` (25 free credits on email confirmation; pay only on success; optional single-checkout Auto-Top-Up on [suprsonic.ai/plans](https://suprsonic.ai/plans) so pipelines never stop at HTTP 402).
 - **Hosted MCP (all 28 tools):** `https://suprsonic.ai/v1/mcp` (`Authorization: Bearer $SUPRSONIC_API_KEY`)
 - **Focused Hosted MCP Servers (smaller tool context):**
   - Web Search & Scraping: `https://suprsonic.ai/v1/mcp/web`
