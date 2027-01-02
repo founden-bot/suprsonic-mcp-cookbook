@@ -45,7 +45,7 @@ await assert.rejects(
 
 const mcp = createSuprsonicMcpServer({ apiKey: "omk_inngest_test", baseUrl });
 assert.equal(mcp.transport.type, "streamable-http");
-assert.equal(mcp.transport.url, `${baseUrl}/mcp`);
+assert.equal(mcp.transport.url, `${baseUrl}/v1/mcp`);
 
 const usage = await suprsonicUsage(7, { apiKey: "omk_inngest_test", baseUrl });
 assert.equal(usage.totals.failed_credits_charged, 0);

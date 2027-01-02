@@ -17,8 +17,8 @@ Replace 5+ separate Windmill workspace resources (SerpAPI, Firecrawl, Bright Dat
    - [`scrape_markdown.ts`](./f/suprsonic/scrape_markdown.ts) — Anti-bot JS page-to-Markdown scraper (`POST /v1/scrape`)
    - [`video_download.ts`](./f/suprsonic/video_download.ts) — Server-unblocked YouTube/TikTok/IG/FB MP4/MP3 downloader with async polling (`POST /v1/video/download`)
    - [`video_captions.py`](./f/suprsonic/video_captions.py) — Python YouTube/TikTok video metadata & captions (`POST /v1/video/info`)
-   - [`enrich_company.ts`](./f/suprsonic/enrich_company.ts) — B2B company firmographics & ICP signals (`POST /v1/companies/enrich`)
-   - [`text_to_speech.ts`](./f/suprsonic/text_to_speech.ts) — Deepgram Aura-2 + ElevenLabs failover speech synthesis (`POST /v1/audio/speech`)
+   - [`enrich_company.ts`](./f/suprsonic/enrich_company.ts) — B2B company firmographics & ICP signals (`POST /v1/companies/find`)
+   - [`text_to_speech.ts`](./f/suprsonic/text_to_speech.ts) — Deepgram Aura-2 + ElevenLabs failover speech synthesis (`POST /v1/speech/synthesize`)
 5. Or import the multi-step AI agent flow [`f/suprsonic/research_and_media_agent.flow/flow.yaml`](./f/suprsonic/research_and_media_agent.flow/flow.yaml) (Search -> Scrape -> Enrich on one key).
 
 ## Use with Windmill MCP / AI Agents

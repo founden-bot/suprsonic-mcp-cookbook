@@ -3,7 +3,7 @@ type Suprsonic = {
 };
 
 export async function main(suprsonic: Suprsonic, domain: string) {
-  const res = await fetch("https://suprsonic.ai/v1/companies/enrich", {
+  const res = await fetch("https://suprsonic.ai/v1/companies/find", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${suprsonic.api_key}`,

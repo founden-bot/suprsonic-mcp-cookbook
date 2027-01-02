@@ -84,7 +84,7 @@ export function createSuprsonicMcpServer(options = {}) {
     name: options.name ?? "suprsonic",
     transport: {
       type: "streamable-http",
-      url: `${baseUrl}/mcp`,
+      url: `${baseUrl}/v1/mcp`,
       requestInit: {
         headers: {
           Authorization: `Bearer ${key}`,
@@ -174,7 +174,7 @@ export function createSuprsonicTools(options = {}) {
     }),
     handler: async (input, opts) =>
       runDurable(opts?.step, `suprsonic-enrich-${input.domain}`, () =>
-        callSuprsonic("/v1/companies/enrich", input, cfg),
+        callSuprsonic("/v1/companies/find", input, cfg),
       ),
   };
 
@@ -199,7 +199,7 @@ export function createSuprsonicTools(options = {}) {
     }),
     handler: async (input, opts) =>
       runDurable(opts?.step, "suprsonic-tts", () =>
-        callSuprsonic("/v1/audio/speech", { text: input.text, voice: input.voice ?? "aura-asteria-en" }, cfg),
+        callSuprsonic("/v1/speech/synthesize", { text: input.text, voice_model: input.voice ?? "aura-asteria-en" }, cfg),
       ),
   };
 

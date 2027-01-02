@@ -3,7 +3,7 @@ type Suprsonic = {
 };
 
 export async function main(suprsonic: Suprsonic, text: string, voice: string = "aura-asteria-en") {
-  const res = await fetch("https://suprsonic.ai/v1/audio/speech", {
+  const res = await fetch("https://suprsonic.ai/v1/speech/synthesize", {
     method: "POST",
     headers: {
       Authorization: `Bearer ${suprsonic.api_key}`,

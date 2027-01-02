@@ -1,6 +1,6 @@
 {
   "name": "inngest-agent-suprsonic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Durable @inngest/agent-kit AI-agent and workflow tools powered by one pay-on-success Suprsonic API key (Google Search, anti-bot Markdown scrape, YouTube/TikTok video download & captions, B2B company/email enrichment, TTS, and MCP). Failed calls cost 0 credits.",
   "keywords": [
     "inngest",

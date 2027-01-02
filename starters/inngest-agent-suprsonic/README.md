@@ -47,9 +47,9 @@ const mcpAgent = createAgent({
 | `suprsonic_scrape` | `POST /v1/scrape` | Anti-bot JS-rendered page to clean Markdown |
 | `suprsonic_video_info` | `POST /v1/video/info` | YouTube/TikTok metadata & full transcript captions |
 | `suprsonic_video_download` | `POST /v1/video/download` | Server-unblocked YouTube/TikTok/IG/FB MP4/MP3 download (auto-polls async jobs) |
-| `suprsonic_enrich_company` | `POST /v1/companies/enrich` | B2B company firmographics & ICP signals |
+| `suprsonic_enrich_company` | `POST /v1/companies/find` | B2B company firmographics & ICP signals |
 | `suprsonic_verify_email` | `POST /v1/emails/verify` | Real-time SMTP email deliverability verification |
-| `suprsonic_text_to_speech` | `POST /v1/audio/speech` | Multi-provider failover speech synthesis |
+| `suprsonic_text_to_speech` | `POST /v1/speech/synthesize` | Multi-provider failover speech synthesis |
 | `suprsonic_agent` | `POST /v1/agent` | Plain-English router across all 28+ Suprsonic capabilities |
 
 ## Error Handling & 1-Click HTTP 402 Refills

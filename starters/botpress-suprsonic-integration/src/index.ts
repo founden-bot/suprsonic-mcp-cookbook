@@ -141,7 +141,7 @@ export default new bp.Integration({
       }
     },
     enrichCompany: async ({ ctx, input }) => {
-      const { data, creditsUsed } = await callSuprsonic(ctx.configuration.apiKey, 'POST', '/v1/companies/enrich', {
+      const { data, creditsUsed } = await callSuprsonic(ctx.configuration.apiKey, 'POST', '/v1/companies/find', {
         domain: input.domain,
       })
       return { success: true, creditsUsed, dataJson: JSON.stringify(data) }
