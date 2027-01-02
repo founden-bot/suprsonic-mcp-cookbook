@@ -117,3 +117,6 @@ All packages below require zero runtime dependencies, accept `SUPRSONIC_API_KEY`
 
 ## Windmill (Workflow Automation & AI Flows)
 - [`starters/windmill-suprsonic-kit`](./starters/windmill-suprsonic-kit): Official Windmill `suprsonic` Resource Type, 6 zero-dependency TypeScript/Python scripts (Search, Scrape, Video Download, Captions, Enrich, TTS), and a multi-step AI Research & Enrichment Flow (`flow.yaml`) powered by one pay-on-success API key. Playbook: https://suprsonic.ai/integrations/windmill
+
+## Ruby & Rails (`gem install suprsonic`)
+- [`starters/ruby-suprsonic-gem`](./starters/ruby-suprsonic-gem): Zero-dependency Ruby 3+ SDK & CLI (`Net::HTTP` stdlib only) for Rails, Sidekiq, RubyLLM, ActiveAgent, and Langchainrb powered by one pay-on-success Suprsonic API key. Playbook: https://suprsonic.ai/integrations/ruby

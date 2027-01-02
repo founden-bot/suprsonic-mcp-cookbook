@@ -1,0 +1,57 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "json"
+require "suprsonic"
+
+cmd = ARGV.shift
+arg = ARGV.join(" ").strip
+
+client = Suprsonic::Client.new
+
+begin
+  result = case cmd
+           when "search"
+             abort("Usage: suprsonic search <query>") if arg.empty?
+             client.search(arg)
+           when "scrape"
+             abort("Usage: suprsonic scrape <url>") if arg.empty?
+             client.scrape(arg)
+           when "video-info"
+             abort("Usage: suprsonic video-info <url>") if arg.empty?
+             client.video_info(arg)
+           when "video-download"
+             abort("Usage: suprsonic video-download <url>") if arg.empty?
+             client.video_download(arg)
+           when "enrich"
+             abort("Usage: suprsonic enrich <domain>") if arg.empty?
+             client.enrich_company(arg)
+           when "usage"
+             client.usage(days: arg.empty? ? 7 : arg.to_i)
+           when "topup"
+             client.topup(arg.empty? ? "starter_500" : arg)
+           when "account"
+             client.account
+           else
+             puts <<~HELP
+               Suprsonic CLI v#{Suprsonic::VERSION} (https://suprsonic.ai)
+               One pay-on-success API key (25 free credits, failed calls cost 0):
+                 https://suprsonic.ai/get-api-key?utm_source=rubygems
+
+               Usage:
+                 suprsonic search <query>
+                 suprsonic scrape <url>
+                 suprsonic video-info <url>
+                 suprsonic video-download <url>
+                 suprsonic enrich <domain>
+                 suprsonic account
+                 suprsonic usage [days]
+                 suprsonic topup [starter_500|dev_29|pro_99]
+             HELP
+             exit(0)
+           end
+  puts JSON.pretty_generate(result)
+rescue Suprsonic::Error => e
+  warn "Error: #{e.message}"
+  exit(1)
+end
