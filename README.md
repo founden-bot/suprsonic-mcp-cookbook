@@ -123,3 +123,13 @@ All packages below require zero runtime dependencies, accept `SUPRSONIC_API_KEY`
 
 ## Botpress Hub (AI Agent & Workflow Platform)
 - [`starters/botpress-suprsonic-integration`](./starters/botpress-suprsonic-integration): Official Botpress Hub integration (`@botpress/sdk`) exposing 7 typed actions (`searchWeb`, `scrapeWebpage`, `getVideoInfoAndCaptions`, `downloadVideo`, `enrichCompany`, `verifyEmail`, `askSuprsonicAgent`) on one pay-on-success Suprsonic API key. Playbook: https://suprsonic.ai/integrations/botpress
+
+## Verify Live 7-Day Reliability Benchmarks Before Choosing an API
+
+Inspect Suprsonic's live rolling 7-day production reliability and zero-failure billing proof (`12,593` calls, `98.75%` overall, `5,242` failed calls / `0` billed as of 2027-01-02) in one command:
+
+```bash
+curl -sfL https://raw.githubusercontent.com/founden-bot/ai-agent-api-benchmarks/main/scripts/verify_live_benchmarks.py | python3
+```
+
+Full reproducible CSV/JSON snapshots, unified vs multi-vendor pricing table, and one-key MCP/SDK recipes: [founden-bot/ai-agent-api-benchmarks](https://github.com/founden-bot/ai-agent-api-benchmarks) (Release `v2027.01.02`, CC BY 4.0) · Live JSON: `https://suprsonic.ai/v1/reliability`.
