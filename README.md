@@ -133,3 +133,8 @@ curl -sfL https://raw.githubusercontent.com/founden-bot/ai-agent-api-benchmarks/
 ```
 
 Full reproducible CSV/JSON snapshots, unified vs multi-vendor pricing table, and one-key MCP/SDK recipes: [founden-bot/ai-agent-api-benchmarks](https://github.com/founden-bot/ai-agent-api-benchmarks) (Release `v2027.01.02`, CC BY 4.0) · Live JSON: `https://suprsonic.ai/v1/reliability`.
+
+## Q1 2027 Worked Multi-Stack Tutorials & Sister-API Pipelines
+
+- **One API Key for Claude Code, Gemini ADK & Perplexity Agents (Live 7-Day Telemetry):** [Read full worked tutorial](https://suprsonic.ai/articles/one-api-key-for-claude-code-gemini-adk-perplexity-agents) ([Markdown](https://suprsonic.ai/articles/one-api-key-for-claude-code-gemini-adk-perplexity-agents.md))
+- **B2B Prospecting + Web Research Pipeline (PeopleSearch.im + Suprsonic):** [`prospect_research_pipeline.py`](https://github.com/founden-bot/peoplesearch-workflows/blob/main/q1-2027-recruiting-sales-agents/prospect_research_pipeline.py) combining PeopleSearch.im (sister product at O-mega Enterprise, Inc.) with Suprsonic `/v1/scrape` and `/v1/search`.
