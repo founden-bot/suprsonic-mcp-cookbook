@@ -114,3 +114,6 @@ All packages below require zero runtime dependencies, accept `SUPRSONIC_API_KEY`
 | PyPI | `firecrawl-suprsonic` | `pip install firecrawl-suprsonic` | Python Firecrawl-compatible scrape client |
 | Go | `suprsonic.ai/go/client@v0.2.0` | `go get suprsonic.ai/go/client@v0.2.0` | Unified Go client (search, scrape, screenshot, verify, enrich, site intel, research, transcribe, TTS, video) |
 | Packagist (PHP / Laravel) | `suprsonic/suprsonic` | `composer require suprsonic/suprsonic` | Zero-dependency PHP 8.1+ & Laravel unified SDK (search, scrape, screenshot, verify, enrich, site intel, research, transcribe, TTS, video) |
+
+## Windmill (Workflow Automation & AI Flows)
+- [`starters/windmill-suprsonic-kit`](./starters/windmill-suprsonic-kit): Official Windmill `suprsonic` Resource Type, 6 zero-dependency TypeScript/Python scripts (Search, Scrape, Video Download, Captions, Enrich, TTS), and a multi-step AI Research & Enrichment Flow (`flow.yaml`) powered by one pay-on-success API key. Playbook: https://suprsonic.ai/integrations/windmill

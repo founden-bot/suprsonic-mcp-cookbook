@@ -1,0 +1,11 @@
+description: Suprsonic unified pay-on-success API key (Search, Scrape, Video, Enrich, Speech, Images). Get 25 free credits at https://suprsonic.ai/get-api-key?utm_source=windmill
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    api_key:
+      type: string
+      description: Suprsonic API key (omk_...) — 25 free credits, failed calls cost 0
+      format: password
+  required:
+    - api_key

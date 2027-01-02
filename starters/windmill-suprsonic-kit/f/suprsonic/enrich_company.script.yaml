@@ -1,0 +1,15 @@
+summary: Suprsonic B2B Company Enrichment
+description: Enrich a company domain into structured firmographics, headcount, HQ, and tech signals on one pay-on-success key.
+language: bun
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    suprsonic:
+      type: object
+      format: resource-suprsonic
+    domain:
+      type: string
+      description: Company domain (e.g. stripe.com)
+  required: [suprsonic, domain]

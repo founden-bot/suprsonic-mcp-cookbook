@@ -1,0 +1,17 @@
+summary: Suprsonic Video Metadata & Captions (Python)
+description: Extract structured video metadata, duration, and captions from YouTube/TikTok using Python stdlib only.
+language: python3
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    suprsonic:
+      type: object
+      format: resource-suprsonic
+    url:
+      type: string
+    include_captions:
+      type: boolean
+      default: true
+  required: [suprsonic, url]

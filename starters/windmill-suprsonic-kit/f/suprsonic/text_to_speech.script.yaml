@@ -1,0 +1,17 @@
+summary: Suprsonic Text-to-Speech (Multi-Provider Failover)
+description: Synthesize natural voice audio with automatic provider failover via one pay-on-success Suprsonic API key.
+language: bun
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    suprsonic:
+      type: object
+      format: resource-suprsonic
+    text:
+      type: string
+    voice:
+      type: string
+      default: aura-asteria-en
+  required: [suprsonic, text]

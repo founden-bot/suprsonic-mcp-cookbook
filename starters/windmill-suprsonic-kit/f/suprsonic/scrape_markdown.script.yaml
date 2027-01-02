@@ -1,0 +1,19 @@
+summary: Suprsonic Anti-Bot Web Scraper to Markdown
+description: Extract clean Markdown from JS-rendered or anti-bot protected pages via one pay-on-success Suprsonic API key.
+language: bun
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    suprsonic:
+      type: object
+      format: resource-suprsonic
+    url:
+      type: string
+      description: URL to scrape
+    output:
+      type: string
+      enum: [markdown, html, text]
+      default: markdown
+  required: [suprsonic, url]

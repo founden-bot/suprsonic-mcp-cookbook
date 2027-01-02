@@ -1,0 +1,22 @@
+summary: Suprsonic Google Search (Web, News, SERP)
+description: Run live Google searches via one pay-on-success Suprsonic API key (failed calls cost 0 credits).
+language: bun
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    suprsonic:
+      type: object
+      format: resource-suprsonic
+    query:
+      type: string
+      description: Search query
+    mode:
+      type: string
+      enum: [fast, deep]
+      default: fast
+    num_results:
+      type: integer
+      default: 10
+  required: [suprsonic, query]

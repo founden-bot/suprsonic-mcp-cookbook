@@ -1,0 +1,23 @@
+summary: Suprsonic Server-Unblocked Video & Audio Downloader
+description: Download YouTube, TikTok, Instagram Reels, or Facebook videos as signed MP4/MP3 URLs from cloud servers without residential proxies.
+language: bun
+kind: script
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    suprsonic:
+      type: object
+      format: resource-suprsonic
+    url:
+      type: string
+      description: Video URL (YouTube, TikTok, Instagram, Facebook, X)
+    format:
+      type: string
+      enum: [mp4, mp3]
+      default: mp4
+    quality:
+      type: string
+      enum: ["720", "1080", "480"]
+      default: "720"
+  required: [suprsonic, url]

@@ -1,0 +1,60 @@
+summary: One-Key AI Research & Company Enrichment Flow (Suprsonic)
+description: Search Google, scrape the top result to Markdown, and enrich the target domain using a single pay-on-success Suprsonic resource.
+value:
+  modules:
+    - id: search
+      summary: Live Google search via Suprsonic
+      value:
+        type: script
+        path: f/suprsonic/search_web
+        input_transforms:
+          suprsonic:
+            type: javascript
+            expr: flow_input.suprsonic
+          query:
+            type: javascript
+            expr: flow_input.query
+          mode:
+            type: static
+            value: fast
+    - id: scrape_top
+      summary: Scrape top search result to clean Markdown
+      value:
+        type: script
+        path: f/suprsonic/scrape_markdown
+        input_transforms:
+          suprsonic:
+            type: javascript
+            expr: flow_input.suprsonic
+          url:
+            type: javascript
+            expr: results.search.organic_results?.[0]?.url || flow_input.fallback_url
+    - id: enrich
+      summary: Enrich company domain into firmographics
+      value:
+        type: script
+        path: f/suprsonic/enrich_company
+        input_transforms:
+          suprsonic:
+            type: javascript
+            expr: flow_input.suprsonic
+          domain:
+            type: javascript
+            expr: flow_input.domain
+schema:
+  $schema: https://json-schema.org/draft/2020-12/schema
+  type: object
+  properties:
+    suprsonic:
+      type: object
+      format: resource-suprsonic
+    query:
+      type: string
+      default: Stripe developer pricing 2027
+    domain:
+      type: string
+      default: stripe.com
+    fallback_url:
+      type: string
+      default: https://stripe.com/pricing
+  required: [suprsonic, query, domain]
