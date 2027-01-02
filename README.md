@@ -120,3 +120,6 @@ All packages below require zero runtime dependencies, accept `SUPRSONIC_API_KEY`
 
 ## Ruby & Rails (`gem install suprsonic`)
 - [`starters/ruby-suprsonic-gem`](./starters/ruby-suprsonic-gem): Zero-dependency Ruby 3+ SDK & CLI (`Net::HTTP` stdlib only) for Rails, Sidekiq, RubyLLM, ActiveAgent, and Langchainrb powered by one pay-on-success Suprsonic API key. Playbook: https://suprsonic.ai/integrations/ruby
+
+## Botpress Hub (AI Agent & Workflow Platform)
+- [`starters/botpress-suprsonic-integration`](./starters/botpress-suprsonic-integration): Official Botpress Hub integration (`@botpress/sdk`) exposing 7 typed actions (`searchWeb`, `scrapeWebpage`, `getVideoInfoAndCaptions`, `downloadVideo`, `enrichCompany`, `verifyEmail`, `askSuprsonicAgent`) on one pay-on-success Suprsonic API key. Playbook: https://suprsonic.ai/integrations/botpress
