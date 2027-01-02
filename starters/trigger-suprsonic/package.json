@@ -1,0 +1,55 @@
+{
+  "name": "trigger-suprsonic",
+  "version": "0.1.0",
+  "description": "Durable Trigger.dev v4 tasks and pay-on-success helpers for Suprsonic (Google Search, anti-bot Markdown scraping, YouTube/TikTok downloads with wait.for polling, company enrichment, email verification, TTS, and 28-capability AI agent routing)",
+  "keywords": [
+    "trigger.dev",
+    "triggerdotdev",
+    "ai-agents",
+    "workflow-automation",
+    "durable-execution",
+    "suprsonic",
+    "web-scraping",
+    "youtube-downloader",
+    "serp",
+    "mcp"
+  ],
+  "license": "MIT",
+  "author": "Suprsonic <support@suprsonic.ai>",
+  "homepage": "https://suprsonic.ai/integrations/trigger-dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/suprsonic-mcp-cookbook.git",
+    "directory": "starters/trigger-suprsonic"
+  },
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@trigger.dev/sdk": ">=3.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@trigger.dev/sdk": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node test/test.mjs"
+  },
+  "type": "module"
+}
