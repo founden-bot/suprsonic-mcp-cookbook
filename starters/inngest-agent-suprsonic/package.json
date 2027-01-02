@@ -1,0 +1,60 @@
+{
+  "name": "inngest-agent-suprsonic",
+  "version": "0.1.0",
+  "description": "Durable @inngest/agent-kit AI-agent and workflow tools powered by one pay-on-success Suprsonic API key (Google Search, anti-bot Markdown scrape, YouTube/TikTok video download & captions, B2B company/email enrichment, TTS, and MCP). Failed calls cost 0 credits.",
+  "keywords": [
+    "inngest",
+    "agent-kit",
+    "inngest-agent-kit",
+    "ai-agents",
+    "workflow-automation",
+    "durable-execution",
+    "suprsonic",
+    "mcp",
+    "web-scraping",
+    "google-search",
+    "youtube-transcript",
+    "video-download",
+    "b2b-enrichment"
+  ],
+  "homepage": "https://suprsonic.ai/integrations/inngest-agent-kit",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/founden-bot/suprsonic-mcp-cookbook.git",
+    "directory": "starters/inngest-agent-suprsonic"
+  },
+  "bugs": {
+    "url": "https://suprsonic.ai/support"
+  },
+  "license": "MIT",
+  "author": "Suprsonic (O-mega Enterprise, Inc.) <support@suprsonic.ai>",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@inngest/agent-kit": ">=0.7.0",
+    "zod": ">=3.22.0"
+  },
+  "peerDependenciesMeta": {
+    "@inngest/agent-kit": {
+      "optional": true
+    }
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
